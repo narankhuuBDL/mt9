@@ -26,11 +26,11 @@
     }
     /* Rich theory formatting */
     .theory-body h3 {
-      font-size: 1.1rem;
+      font-size: 1.08rem;
       font-weight: 700;
       color: #0f172a;
-      margin-top: 1.25rem;
-      margin-bottom: 0.5rem;
+      margin-top: 1.35rem;
+      margin-bottom: 0.55rem;
       border-left: 4px solid #2563eb;
       padding-left: 0.65rem;
     }
@@ -46,7 +46,6 @@
       list-style-type: disc;
       padding-left: 1.4rem;
       margin-bottom: 0.85rem;
-      space-y: 0.35rem;
       color: #334155;
     }
     .theory-body li {
@@ -108,7 +107,7 @@
 </head>
 <body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col lg:flex-row">
 
-  <!-- Toast Notification -->
+  <!-- Custom Toast Notification (No window.alert) -->
   <div id="toastBox" class="fixed bottom-5 right-5 z-50 max-w-md hidden transition-all duration-300">
     <div class="bg-slate-900 text-white px-5 py-4 rounded-2xl shadow-2xl border border-slate-700 flex items-start gap-3">
       <span id="toastIcon" class="text-xl shrink-0">✅</span>
@@ -135,7 +134,7 @@
       <p class="text-xs text-slate-400 mt-1">Үндэсний хөтөлбөр <span class="en-term text-blue-300">& IGCSE ICT (0417)</span></p>
     </div>
 
-    <!-- Progress & Visit Stats -->
+    <!-- Progress & Live Visit Counter -->
     <div class="p-4 bg-slate-800/80 m-3.5 rounded-2xl border border-slate-700/60 space-y-2.5">
       <div>
         <div class="flex justify-between items-center text-xs font-semibold mb-1.5">
@@ -152,16 +151,16 @@
       </div>
     </div>
 
-    <!-- English Toggle -->
+    <!-- Bilingual Toggle -->
     <label class="flex items-center justify-between px-5 py-2 mx-2 rounded-xl hover:bg-slate-800/60 cursor-pointer text-xs font-medium text-slate-300">
       <span>Англи нэр томьёо (IGCSE)</span>
       <input type="checkbox" id="enToggle" checked onchange="toggleEnglish()" class="w-4 h-4 accent-blue-500 rounded cursor-pointer" />
     </label>
 
-    <!-- Dynamic Topics List -->
+    <!-- Dynamic Topics Navigation -->
     <nav id="sidebarNav" class="px-3 py-2 space-y-1 flex-1"></nav>
 
-    <!-- Action Buttons -->
+    <!-- Sidebar Bottom Action Buttons -->
     <div class="p-4 border-t border-slate-800 space-y-2 bg-slate-900/95">
       <button onclick="submitToTeacher()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 active:scale-[0.99] text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
         <span>☁️</span> Багшид илгээх / Хадгалах
@@ -175,25 +174,20 @@
         </button>
       </div>
       <button onclick="openTeacherLogin()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-amber-300 font-semibold text-xs transition flex items-center justify-center gap-2">
-        <span>👩‍🏫</span> Багшийн удирдлагын самбар
+        <span>👩‍🏫</span> Багшийн удирдлага
       </button>
     </div>
   </aside>
 
   <!-- Main Workspace -->
   <main class="lg:ml-80 flex-1 p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto">
-    <!-- Top Student Profile & Status Bar -->
+    <!-- Top Student Profile & Connection Status Bar -->
     <div id="topBar" class="bg-white border border-slate-200 rounded-2xl p-4 mb-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
       <div class="flex flex-wrap items-center gap-2.5">
         <input type="text" id="stName" placeholder="Сурагчийн овог, нэр..." oninput="saveProfile()"
           class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-52 sm:w-60" />
         <select id="stClass" onchange="saveProfile()"
           class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 font-medium">
-          <option value="9А">9А анги</option>
-          <option value="9Б">9Б анги</option>
-          <option value="9В">9В анги</option>
-          <option value="9Г">9Г анги</option>
-          <option value="9Д">9Д анги</option>
         </select>
       </div>
       <div class="flex items-center gap-2 flex-wrap">
@@ -214,7 +208,7 @@
   <div id="teacherLoginModal" class="modal-backdrop fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
       <h3 class="text-lg font-extrabold text-blue-900 mb-1">👩‍🏫 Багшийн удирдлагын самбар</h3>
-      <p class="text-xs text-slate-500 mb-4">Сурагчдын тайлан харах, Excel татах болон хичээлийн агуулга засахын тулд багшийн нууц кодыг оруулна уу. <i>(Анхдагч код: <b>admin2026</b>)</i></p>
+      <p class="text-xs text-slate-500 mb-4">Сурагчдын тайлан харах, хичээл болон анги удирдахын тулд багшийн нууц кодыг оруулна уу. <i>(Нууц код: <b>admin2026</b>)</i></p>
       <input type="password" id="teacherPassInput" placeholder="Нууц код..." onkeydown="if(event.key==='Enter') verifyTeacher()"
         class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500" />
       <div class="flex justify-end gap-2">
@@ -224,7 +218,7 @@
     </div>
   </div>
 
-  <!-- Student Detail Modal for Teacher -->
+  <!-- Student Submission Detail Modal -->
   <div id="studentDetailModal" class="modal-backdrop fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200">
       <div class="p-5 border-b border-slate-200 flex justify-between items-center">
@@ -248,8 +242,10 @@
 
   <script>
     // =========================================================================
-    // 1. DEFAULT CURRICULUM (Rich, Textbook-Accurate 9th Grade + IGCSE 0417)
+    // 1. DEFAULT CURRICULUM & CLASSES (9th Grade Mongolian + IGCSE ICT 0417)
     // =========================================================================
+    const defaultClasses = ["9А", "9Б", "9В", "9Г", "9Д"];
+
     const defaultTopics = [
       {
         id: "t_1_1",
@@ -287,8 +283,9 @@
           <p>Бодит амьдралын үзэгдэл, үйл явцыг математикийн томьёо, тэгшитгэл, функцээр илэрхийлэхийг <b>математик загвар</b> гэнэ. Жишээ нь: Нийлмэл хүүтэй хадгаламжийн өсөлт <code>S = P × (1 + r)^t</code>, биеийн чөлөөт уналтын зам <code>h = (g × t²) / 2</code>.</p>
         `,
         simId: "sim_1_1",
-        task1: "Даалгавар 1.1.А: Сургуулийн цахим дүнгийн системд хакер нэвтэрч сурагчийн дүнг өөрчилсөн бол CIA гурвалын аль зарчим зөрчигдсөн бэ? Мөн Phishing халдлагаас хэрхэн сэргийлэх 2 аргыг бичнэ үү.",
-        task2: "Даалгавар 1.1.Б: Хэрэв та 2,000,000₮-ийг жилийн 15%-ийн нийлмэл хүүтэй хадгаламжид 3 жил хийвэл нийт хэдэн төгрөг болох вэ? (Лаборатори хэсгийн тооцоолуураар бодож хариуг бичнэ үү).",
+        bloom1: "Сургуулийн цахим дүнгийн системд хакер нэвтэрч сурагчийн дүнг өөрчилсөн бол CIA гурвалын аль зарчим зөрчигдсөн бэ? 3 зарчмыг товч тайлбарлан ялгааг бичнэ үү.",
+        bloom2: "Хэрэв та 2,000,000₮-ийг жилийн 15%-ийн нийлмэл хүүтэй хадгаламжид 3 жил хийвэл нийт хэдэн төгрөг болох вэ? Мөн Phishing болон Trojan Horse халдлагын ажиллах зарчмыг харьцуулан дүгнэнэ үү.",
+        bloom3: "Практик бүтээл: Өөрийн өдөр тутам ашигладаг 3 цахим хаягийн аюулгүй байдлыг үнэлж, хүчтэй нууц үг зохиох дүрэм болон 2FA идэвхжүүлэх алхмыг харуулсан 1 хуудас зөвлөмж (Word/Docs) бэлтгэж холбоосыг оруулна уу.",
         quiz: [
           { q: "Мэдээлэл зөвшөөрөлгүй өөрчлөгдөхгүй, үнэн зөв хадгалагдахыг CIA гурвалын аль зарчим гэх вэ?", opts: ["Нууцлал (Confidentiality)", "Бүрэн бүтэн байдал (Integrity)", "Бэлэн байдал (Availability)"], ans: 1 },
           { q: "Гэмгүй программ мэт харагдавч дотроо хортой код агуулдаг программыг юу гэж нэрлэдэг вэ?", opts: ["Adware", "Trojan Horse", "Firewall"], ans: 1 },
@@ -299,7 +296,7 @@
         id: "t_1_2",
         chapter: "Бүлэг 1: Үндсэн ойлголт",
         code: "1.2",
-        title: "Компьютер ба Сүлжээ",
+        title: "Компьютер & Сүлжээ",
         enTitle: "(Networks & Open Source)",
         igcse: "IGCSE Ch 4 (Networks) & Ch 1 (Software)",
         theory: `
@@ -329,8 +326,9 @@
           <p><b>Нээлттэй эхийн программ (FOSS):</b> Эх код нь нээлттэй, хүн бүр үнэ төлбөргүй ашиглаж, хөгжүүлэх боломжтой программ хангамж (Linux, LibreOffice, GIMP). Монгол хэл дээрх <b>Soyombo Linux</b> үйлдлийн систем нь үндэсний хөтөлбөрийн чухал жишээ юм.</p>
         `,
         simId: "sim_1_2",
-        task1: "Даалгавар 1.2.А: Сургуулийн компьютерын лабораторид Од (Star) топологи ашиглах нь Гол шугамт (Bus) топологиос ямар давуу талтай вэ? 2 шалтгаан бичнэ үү.",
-        task2: "Даалгавар 1.2.Б: Багшийн компьютер дээрх хичээлийн материалыг ангийн сурагчдад хуваалцахдаа Read болон Full Control эрхийн алийг нь өгөх нь зөв бэ? Яагаад?",
+        bloom1: "PAN, LAN, MAN, WAN сүлжээнүүдийн хамрах хүрээг жишээгээр тайлбарлаж, Switch болон Router төхөөрөмжийн үндсэн үүргийг тодорхойлно уу.",
+        bloom2: "Сургуулийн компьютерын лабораторид Од (Star) топологи ашиглах нь Гол шугамт (Bus) топологиос ямар давуу болон сул талтай вэ? Мөн багшийн хуваалцсан хавтсанд Read эрх өгөхийн ач холбогдлыг шинжилнэ үү.",
+        bloom3: "Практик бүтээл: Өөрийн сургуулийн компьютерын лабораторийн дотоод сүлжээний бүдүүвч зургийг (Router, Switch, Багшийн PC, Сурагчийн PC, Принтер оролцуулан) зурж, IP хаягийн төлөвлөлтийн хамт файлаар оруулна уу.",
         quiz: [
           { q: "Дотоод сүлжээнд өгөгдлийг зөвхөн очих ёстой компьютер руу дамжуулдаг төхөөрөмж аль нь вэ?", opts: ["Modem", "Switch", "Repeater"], ans: 1 },
           { q: "Windows дээр компьютерын IP хаягийг ямар командаар шалгадаг вэ?", opts: ["ipconfig", "format", "chkdsk"], ans: 0 },
@@ -341,7 +339,7 @@
         id: "t_1_3",
         chapter: "Бүлэг 1: Үндсэн ойлголт",
         code: "1.3",
-        title: "Үйлдлийн дараалал, алгоритм",
+        title: "Алгоритм, блок схем",
         enTitle: "(Algorithms & Flowcharts)",
         igcse: "IGCSE Ch 7 (Systems Life Cycle — Flowcharts)",
         theory: `
@@ -367,8 +365,9 @@
           </ul>
         `,
         simId: "sim_1_3",
-        task1: "Даалгавар 1.3.А: Өгөгдсөн N бүхэл тоог тэгш эсвэл сондгой болохыг тодорхойлох салаалсан алгоритмын алхмуудыг дараалуулан бичнэ үү.",
-        task2: "Даалгавар 1.3.Б: Turtle Art дээр зөв 6 өнцөгт зурахын тулд давталтын тоо хэд байх ба эргэх өнцөг хэдэн градус байх вэ? (360° / 6).",
+        bloom1: "Блок схемийн 4 үндсэн дүрсийн (Зууван, Параллелограмм, Тэгш өнцөгт, Ромбо) нэр ба гүйцэтгэх үүргийг жагсаан бичнэ үү.",
+        bloom2: "Өгөгдсөн N бүхэл тоог тэгш эсвэл сондгой болохыг шалгах салаалсан алгоритмын алхмуудыг бичиж, Turtle Art дээр зөв 6 өнцөгт зурах давталтын тоо ба эргэх өнцгийг (360° / 6) тооцоолно уу.",
+        bloom3: "Практик бүтээл: Scratch эсвэл Turtle Art программ ашиглан давталттай алгоритмаар од эсвэл цэцгэн хээ зурж, кодын зураг эсвэл төслийн холбоосыг хавсаргана уу.",
         quiz: [
           { q: "Блок схемд нөхцөл шалгаж Тийм/Үгүй гэж салаалдаг дүрс аль нь вэ?", opts: ["Параллелограмм", "Ромбо", "Тэгш өнцөгт"], ans: 1 },
           { q: "Turtle Art дээр зөв гурвалжин зурахын тулд яст мэлхий хэдэн градус эргэх вэ? (Гадаад өнцөг)", opts: ["60 градус", "90 градус", "120 градус"], ans: 2 },
@@ -379,7 +378,7 @@
         id: "t_2_1",
         chapter: "Бүлэг 2: Боловсруулах технологи",
         code: "2.1",
-        title: "Баримт бичиг боловсруулах технологи",
+        title: "Баримт бичиг (Word)",
         enTitle: "(Document Production)",
         igcse: "IGCSE Ch 17 (Document Production)",
         theory: `
@@ -399,8 +398,9 @@
           </ul>
         `,
         simId: "sim_2_1",
-        task1: "Даалгавар 2.1.А: Автомат гарчиг (Table of Contents) үүсгэхийн өмнө гарчгуудад яагаад заавал Heading 1, Heading 2 загвар (Style) оноох шаардлагатай вэ?",
-        task2: "Даалгавар 2.1.Б: Footnote болон Endnote хоёрын гол ялгааг тайлбарлан бичнэ үү.",
+        bloom1: "MS Word дээрх Cover Page, Header/Footer, болон Equation хэрэгслүүдийн үндсэн үүргийг тайлбарлан бичнэ үү.",
+        bloom2: "Автомат гарчиг (Table of Contents) үүсгэхийн өмнө гарчгуудад яагаад заавал Heading 1, Heading 2 загвар оноох шаардлагатай вэ? Мөн Footnote ба Endnote хоёрын ялгааг харьцуулна уу.",
+        bloom3: "Практик бүтээл: 'Хиймэл оюун ухааны хэрэглээ' сэдвээр нүүр хуудас, автомат гарчиг, хуудасны дугаар, 2-оос доошгүй Footnote болон математик томьёо агуулсан 3 хуудас реферат (Word/Google Docs) бэлтгэж холбоосыг илгээнэ үү.",
         quiz: [
           { q: "MS Word дээр автомат гарчиг (Table of Contents) оруулах цэс аль нь вэ?", opts: ["Insert", "References", "Review"], ans: 1 },
           { q: "Тухайн хуудасны яг доод захад үгийн тайлбар, эх сурвалж зүүх хэрэгсэл аль нь вэ?", opts: ["Footnote", "Endnote", "Header"], ans: 0 },
@@ -411,7 +411,7 @@
         id: "t_2_2",
         chapter: "Бүлэг 2: Боловсруулах технологи",
         code: "2.2",
-        title: "Зураг боловсруулах технологи",
+        title: "Зураг боловсруулах",
         enTitle: "(Graphics & Layers)",
         igcse: "IGCSE Ch 17 (Images) & Ch 21 (Web Graphics)",
         theory: `
@@ -439,8 +439,9 @@
           <p>Зургийн элементүүдийг (дэвсгэр, зураг, бичвэр, эффект) бие биед нь нөлөөлөхгүйгээр тус тусад нь засварлах тунгалаг хальснуудыг <b>давхарга (Layer)</b> гэнэ (Paint.NET, GIMP, Photopea).</p>
         `,
         simId: "sim_2_2",
-        task1: "Даалгавар 2.2.А: Сургуулийнхаа шинэ логог бүтээхдээ Растер болон Вектор зургийн алийг нь сонгох вэ? Яагаад гэдгийг 2 шалтгаанаар тайлбарла.",
-        task2: "Даалгавар 2.2.Б: 1000 × 800 пикселийн хэмжээтэй, 24-bit өнгөний гүнтэй шахагдаагүй зургийн файлын хэмжээ хэдэн KB болохыг лабораторийн тооцоолуураар бодож бичнэ үү.",
+        bloom1: "Растер (Bitmap) болон Вектор (Vector) зургийн бүтэц, файлын өргөтгөлүүдийг (.JPG, .PNG, .SVG, .AI) тайлбарлан бичнэ үү.",
+        bloom2: "1000 × 800 пикселийн хэмжээтэй, 24-bit өнгөний гүнтэй шахагдаагүй зургийн файлын хэмжээг KB ба MB-аар тооцоолно уу. Мөн сургуулийн лого бүтээхэд Растер, Векторын алийг сонгох нь оновчтойг үндэслэлтэй тайлбарла.",
+        bloom3: "Практик бүтээл: Photopea (photopea.com) эсвэл GIMP ашиглан хамгийн багадаа 3 давхаргатай (Дэвсгэр зураг, Хайчилсан объект, Загварлаг бичвэр) 'Эх дэлхийгээ хайрлая' сэдэвт зурагт хуудас бүтээж, зургийн холбоосыг оруулна уу.",
         quiz: [
           { q: "Хэчнээн томруулсан ч чанар нь бүрэлздэггүй зургийн төрөл аль нь вэ?", opts: ["Растер зураг", "Вектор зураг", "JPEG зураг"], ans: 1 },
           { q: "Чанартай хэвлэлийн эх бэлтгэхэд зургийн нягтрал хамгийн багадаа хэд байх ёстой вэ?", opts: ["72 DPI", "150 DPI", "300 DPI"], ans: 2 },
@@ -451,7 +452,7 @@
         id: "t_2_3",
         chapter: "Бүлэг 2: Боловсруулах технологи",
         code: "2.3",
-        title: "Хүснэгтэн мэдээлэл боловсруулах",
+        title: "Хүснэгтэн мэдээлэл",
         enTitle: "(Spreadsheets & Data Analysis)",
         igcse: "IGCSE Ch 20 (Data Analysis)",
         theory: `
@@ -470,8 +471,9 @@
           <p>Өгөгдлийг <b>Sort</b> (А-Я, ихээс бага руу эрэмбэлэх), <b>Filter</b> (тодорхой нөхцөлөөр шүүх) хэрэгслээр боловсруулж, <b>Column</b> (баганан), <b>Pie</b> (дугуй), <b>Line</b> (шугаман) диаграммаар дүрсэлнэ. Мөн <code>y = ax² + bx + c</code> квадрат тэгшитгэлийн утгын хүснэгт байгуулж парабол график зурна.</p>
         `,
         simId: "sim_2_3",
-        task1: "Даалгавар 2.3.А: B2 нүдний утгыг 2 зэрэгт дэвшүүлээд 5-ыг нэмэх Excel томьёо болон D2 нүдний утга 90-ээс их эсвэл тэнцүү бол 'Онц', үгүй бол 'Сайн' гэж гаргах IF томьёог бичнэ үү.",
-        task2: "Даалгавар 2.3.Б: Төсвийн зарцуулалтын хувийг харуулахад Column (баганан) болон Pie (дугуй) диаграммын алийг нь ашиглах нь илүү тохиромжтой вэ?",
+        bloom1: "Харьцангуй хаяг (B2) ба тогтвортой хаяг ($B$2)-ийн ялгааг тайлбарлаж, POWER ба SQRT функцийн бичиглэлийг жишээгээр харуулна уу.",
+        bloom2: "B2 нүдний утгыг 2 зэрэгт дэвшүүлээд 5-ыг нэмэх Excel томьёо болон D2 нүдний утга 90-ээс их эсвэл тэнцүү бол 'Онц', үгүй бол 'Сайн' гэж гаргах IF томьёог бичнэ үү. Төсвийн хувь хэмжээг харуулахад аль диаграмм тохиромжтойг дүгнэ.",
+        bloom3: "Практик бүтээл: Excel эсвэл Google Sheets дээр 10 сурагчийн дүнгийн хүснэгт байгуулж, =AVERAGE(), =IF(), =COUNTIFS() томьёо болон баганан диаграмм (Column Chart) үүсгэн хүснэгтийн холбоосыг илгээнэ үү.",
         quiz: [
           { q: "Excel дээр томьёо хуулахад нүдний хаягийг өөрчлөхгүй түгжих тэмдэг аль нь вэ?", opts: ["@", "$", "%"], ans: 1 },
           { q: "Олон нөхцөлийг зэрэг хангаж буй өгөгдлийг тоолох функц аль нь вэ?", opts: ["COUNT", "COUNTIF", "COUNTIFS"], ans: 2 },
@@ -508,8 +510,9 @@
           </ul>
         `,
         simId: "sim_2_4",
-        task1: "Даалгавар 2.4.А: 'Монголын түүх' гэсэн үгийг яг тэр дарааллаар нь хайхдаа 'кино' гэдэг үг орсон илэрцүүдийг хасах хайлтын бичиглэлийг бичнэ үү.",
-        task2: "Даалгавар 2.4.Б: E-Mongolia систем нь цахим үйлчилгээний аль ангилалд багтах вэ? Иргэдэд ямар 2 бодит ач тустайг бичнэ үү.",
+        bloom1: "Хайлтын системийн Web Spider (Crawling) үйл явц болон B2C, B2B, C2C, G2C цахим үйлчилгээний ангиллыг тайлбарлана уу.",
+        bloom2: "'Монголын түүх' гэсэн хэллэгийг яг тэр дарааллаар нь хайхдаа 'кино' гэдэг үг орсон илэрцүүдийг хасах хайлтын бичиглэл зохионо уу. Мөн E-Mongolia систем нь аль ангилалд багтах ба ямар 2 давуу талтайг шинжилнэ үү.",
+        bloom3: "Практик бүтээл: Хайлтын операторууд ашиглан Монгол орны дархан цаазат газруудын тухай найдвартай 3 эх сурвалж олж, зохиогчийн эрхийн дагуу эшлэл татсан товч мэдээллийн хуудас бэлтгэн холбоосыг илгээнэ үү.",
         quiz: [
           { q: "Хайлтын систем вэб хуудсуудыг автоматаар хэрэн хэсэж бүртгэх роботыг юу гэж нэрлэдэг вэ?", opts: ["Web Spider / Crawler", "Firewall", "Trojan"], ans: 0 },
           { q: "Төрөөс иргэдэд үзүүлэх цахим үйлчилгээний ангилал (E-Mongolia) аль нь вэ?", opts: ["B2B", "C2C", "G2C"], ans: 2 },
@@ -528,28 +531,31 @@
       { q: "7. Хэвлэлийн зориулалттай зургийн нягтрал хамгийн багадаа хэдэн DPI байх шаардлагатай вэ?", opts: ["72 DPI", "96 DPI", "150 DPI", "300 DPI"], ans: 3 },
       { q: "8. Excel программд =POWER(4, 3) томьёоны хариу хэд гарах вэ?", opts: ["12", "64", "81", "7"], ans: 1 },
       { q: "9. Excel дээр олон нөхцөлийг зэрэг хангаж буй нүдний тоог олох функц аль нь вэ?", opts: ["COUNT", "COUNTIF", "COUNTIFS", "SUMIF"], ans: 2 },
-      { q: "10. Хайлтын систем вэб хуудсуудыг автоматаар хэрэн хэсэж бүртгэх үйл явцыг юу гэх вэ?", opts: ["Web Crawling / Spider", "Phishing", "Encryption", "Formatting"], ans: 0 },
-      { q: "11. Эх код нь нээлттэй, үнэ төлбөргүй түгээгддэг программ хангамжийн ерөнхий нэршил аль нь вэ?", opts: ["Proprietary Software", "FOSS (Open Source)", "Malware", "Firmware"], ans: 1 },
-      { q: "12. E-Mongolia болон ТҮЦ машин нь цахим үйлчилгээний аль загварт хамаарах вэ?", opts: ["B2B", "B2C", "C2C", "G2C"], ans: 3 }
+      { q: "10. E-Mongolia болон ТҮЦ машин нь цахим үйлчилгээний аль загварт хамаарах вэ?", opts: ["B2B", "B2C", "C2C", "G2C"], ans: 3 }
     ];
 
     // =========================================================================
     // 2. FIREBASE INITIALIZATION & DYNAMIC CONFIG SUPPORT
     // =========================================================================
-    // Default placeholder config (can be overridden by Teacher CMS UI or pasted directly here)
     const defaultFirebaseConfig = {
-      apiKey: "",
-      authDomain: "",
-      projectId: "",
-      storageBucket: "",
-      messagingSenderId: "",
-      appId: ""
+      apiKey: "AIzaSyDOh5e1qKT4yKS5zjDiaajUyLgYGNskm4A",
+      authDomain: "nb-typing.firebaseapp.com",
+      projectId: "nb-typing",
+      storageBucket: "nb-typing.firebasestorage.app",
+      messagingSenderId: "1063982231030",
+      appId: "1:1063982231030:web:8d53ebb3dc36c3666a6bd7",
+      measurementId: "G-YER72Y26EP"
     };
 
     let activeFirebaseConfig = defaultFirebaseConfig;
     try {
       const savedFb = localStorage.getItem('mt9_custom_fb_config');
-      if (savedFb) activeFirebaseConfig = JSON.parse(savedFb);
+      if (savedFb) {
+        const parsedFb = JSON.parse(savedFb);
+        if (parsedFb && parsedFb.apiKey && parsedFb.projectId) {
+          activeFirebaseConfig = parsedFb;
+        }
+      }
     } catch (e) {}
 
     let db = null;
@@ -578,33 +584,59 @@
     initFirebase();
 
     // =========================================================================
-    // 3. CURRICULUM & STUDENT STATE MANAGEMENT
+    // 3. CURRICULUM, CLASSES & STUDENT STATE MANAGEMENT
     // =========================================================================
+    let classesList = [...defaultClasses];
+    try {
+      const savedClasses = localStorage.getItem('mt9_classes_list');
+      if (savedClasses) {
+        const parsed = JSON.parse(savedClasses);
+        if (Array.isArray(parsed) && parsed.length > 0) classesList = parsed;
+      }
+    } catch (e) {}
+
     let topics = JSON.parse(JSON.stringify(defaultTopics));
     try {
       const customCurr = localStorage.getItem('mt9_curriculum_data');
-      if (customCurr) topics = JSON.parse(customCurr);
+      if (customCurr) {
+        const parsed = JSON.parse(customCurr);
+        if (Array.isArray(parsed) && parsed.length > 0) topics = parsed;
+      }
     } catch (e) {}
 
     let state = {
       name: "",
-      className: "9А",
+      className: classesList[0] || "9А",
       completed: {},
-      tasks1: {},
-      tasks2: {},
+      bloom1: {},
+      bloom2: {},
+      bloom3: {},
+      fileLinks: {},
       topicQuizScores: {},
       examScore: null,
       myVisits: 0
     };
 
     try {
-      const savedState = localStorage.getItem('mt9_student_v3');
+      const savedState = localStorage.getItem('mt9_student_v4');
       if (savedState) state = { ...state, ...JSON.parse(savedState) };
     } catch (e) {}
 
+    function renderClassDropdown() {
+      const sel = document.getElementById('stClass');
+      if (!sel) return;
+      sel.innerHTML = classesList.map(c => `<option value="${c}">${c} анги</option>`).join('');
+      if (classesList.includes(state.className)) {
+        sel.value = state.className;
+      } else {
+        state.className = classesList[0] || "";
+        sel.value = state.className;
+      }
+    }
+
     function saveState() {
       try {
-        localStorage.setItem('mt9_student_v3', JSON.stringify(state));
+        localStorage.setItem('mt9_student_v4', JSON.stringify(state));
       } catch (e) {}
       updateProgressUI();
     }
@@ -616,7 +648,7 @@
     }
 
     // =========================================================================
-    // 4. VISIT / LOGIN COUNTER (Tracks total visits in Firebase + Local)
+    // 4. VISIT / LOGIN COUNTER & LIVE SYNC
     // =========================================================================
     let totalSiteVisits = 1;
     async function trackVisit() {
@@ -642,20 +674,27 @@
       document.getElementById('visitCountBadge').textContent = totalSiteVisits.toLocaleString();
     }
 
-    // Load live curriculum from Firebase if available
-    async function syncCurriculumFromFirebase() {
+    async function syncConfigFromFirebase() {
       if (!isFirebaseLive || !db) return;
       try {
         const doc = await db.collection("mt9_curriculum").doc("main").get();
-        if (doc.exists && Array.isArray(doc.data().topics) && doc.data().topics.length > 0) {
-          topics = doc.data().topics;
-          localStorage.setItem('mt9_curriculum_data', JSON.stringify(topics));
+        if (doc.exists) {
+          const data = doc.data();
+          if (Array.isArray(data.topics) && data.topics.length > 0) {
+            topics = data.topics;
+            localStorage.setItem('mt9_curriculum_data', JSON.stringify(topics));
+          }
+          if (Array.isArray(data.classes) && data.classes.length > 0) {
+            classesList = data.classes;
+            localStorage.setItem('mt9_classes_list', JSON.stringify(classesList));
+            renderClassDropdown();
+          }
           renderSidebar();
           updateProgressUI();
           if (currentView === 'topic') loadTopic(currentTopicIdx);
         }
       } catch (e) {
-        console.warn("Curriculum sync skipped:", e);
+        console.warn("Curriculum/Classes sync skipped:", e);
       }
     }
 
@@ -691,7 +730,6 @@
 
     function renderSidebar() {
       const nav = document.getElementById('sidebarNav');
-      // Group topics by chapter
       const groups = {};
       topics.forEach((t, idx) => {
         const ch = t.chapter || "Бусад сэдвүүд";
@@ -720,7 +758,7 @@
         <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 px-3 pt-4 pb-1">Үнэлгээ</div>
         <button onclick="loadExam()" id="nav-exam"
           class="nav-btn w-full text-left px-3.5 py-2.5 rounded-xl text-sm flex items-center justify-between transition ${isExamActive ? 'bg-blue-600 text-white font-semibold' : 'text-slate-300 hover:bg-slate-800'}">
-          <span>🏆 Нэгдсэн шалгалт (12 асуулт)</span>
+          <span>🏆 Нэгдсэн шалгалт</span>
           <span id="b-exam">${state.examScore ? `<span class="bg-amber-500 text-slate-950 text-[11px] px-2 py-0.5 rounded-full font-bold">${state.examScore.split(' ')[0]}</span>` : ''}</span>
         </button>
       `;
@@ -736,7 +774,7 @@
     }
 
     // =========================================================================
-    // 6. INTERACTIVE SIMULATORS FOR ALL 7 TOPICS
+    // 6. INTERACTIVE SIMULATORS (TURSHILT / LABORATORI)
     // =========================================================================
     function getSimulatorHTML(simId) {
       switch (simId) {
@@ -873,7 +911,18 @@
         case "sim_2_3":
           return `
             <div class="bg-white p-4 rounded-xl border border-slate-200">
-              <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-2">Шууд ажилладаг Excel хүснэгт (=SUM, =AVERAGE, =IF, =COUNTIFS)</h4>
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <h4 class="font-bold text-slate-900 text-sm sm:text-base">Интерактив Excel хүснэгт (Sort, Filter, IF, COUNTIFS)</h4>
+                <div class="flex flex-wrap gap-1.5">
+                  <button onclick="sortExcelRows('desc')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800">⬇️ Оноогоор (Их→Бага)</button>
+                  <button onclick="sortExcelRows('asc')" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-800">⬆️ Оноогоор (Бага→Их)</button>
+                  <select id="excelFilterSel" onchange="initExcelLive()" class="px-2.5 py-1 rounded-lg border border-slate-300 text-xs bg-white font-semibold">
+                    <option value="ALL">Filter: Бүгд</option>
+                    <option value="PASS">Filter: Зөвхөн Тэнцсэн (>=60)</option>
+                    <option value="FAIL">Filter: Унасан (<60)</option>
+                  </select>
+                </div>
+              </div>
               <p class="text-xs text-slate-500 mb-3">Сурагчдын оноог өөрчилж <code>=IF()</code> болон <code>=COUNTIFS()</code> функцүүд хэрхэн автоматаар шинэчлэгдэхийг туршина уу:</p>
               <div class="overflow-x-auto">
                 <table class="w-full text-sm border-collapse border border-slate-300">
@@ -985,21 +1034,33 @@
     }
 
     let excelRows = [
-      { name: "Бат-Эрдэнэ", score: 88 },
-      { name: "Сарантуяа", score: 95 },
-      { name: "Тэмүүлэн", score: 54 },
-      { name: "Номин", score: 76 },
-      { name: "Энхжин", score: 62 }
+      { id: 0, name: "Бат-Эрдэнэ", score: 88 },
+      { id: 1, name: "Сарантуяа", score: 95 },
+      { id: 2, name: "Тэмүүлэн", score: 54 },
+      { id: 3, name: "Номин", score: 76 },
+      { id: 4, name: "Энхжин", score: 62 }
     ];
+
+    function sortExcelRows(dir) {
+      excelRows.sort((a, b) => dir === 'desc' ? b.score - a.score : a.score - b.score);
+      initExcelLive();
+    }
 
     function initExcelLive() {
       const body = document.getElementById('excelLiveBody');
       if (!body) return;
-      body.innerHTML = excelRows.map((r, i) => `
+      const filterVal = document.getElementById('excelFilterSel')?.value || 'ALL';
+      const visible = excelRows.filter(r => {
+        if (filterVal === 'PASS') return r.score >= 60;
+        if (filterVal === 'FAIL') return r.score < 60;
+        return true;
+      });
+
+      body.innerHTML = visible.map((r) => `
         <tr>
           <td class="border border-slate-300 p-2 font-medium">${r.name}</td>
           <td class="border border-slate-300 p-2">
-            <input type="number" value="${r.score}" min="0" max="100" oninput="updateExcelRow(${i}, this.value)"
+            <input type="number" value="${r.score}" min="0" max="100" oninput="updateExcelRow(${r.id}, this.value)"
               class="w-20 px-2 py-1 border border-slate-300 rounded font-bold text-blue-900">
           </td>
           <td class="border border-slate-300 p-2 font-semibold ${r.score >= 60 ? 'text-emerald-700' : 'text-rose-600'}">
@@ -1021,8 +1082,9 @@
       `;
     }
 
-    function updateExcelRow(idx, val) {
-      excelRows[idx].score = parseFloat(val) || 0;
+    function updateExcelRow(rowId, val) {
+      const target = excelRows.find(x => x.id === rowId);
+      if (target) target.score = parseFloat(val) || 0;
       initExcelLive();
     }
 
@@ -1038,7 +1100,7 @@
     }
 
     // =========================================================================
-    // 7. TOPIC & EXAM VIEWS
+    // 7. TOPIC & FINAL EXAM VIEWS
     // =========================================================================
     function loadTopic(idx) {
       if (!topics[idx]) idx = 0;
@@ -1047,8 +1109,10 @@
       renderSidebar();
 
       const t = topics[idx];
-      const ans1 = state.tasks1[t.id] || "";
-      const ans2 = state.tasks2[t.id] || "";
+      const b1 = state.bloom1[t.id] || "";
+      const b2 = state.bloom2[t.id] || "";
+      const b3 = state.bloom3[t.id] || "";
+      const fLink = state.fileLinks[t.id] || "";
       const isDone = !!state.completed[t.id];
 
       document.getElementById('contentArea').innerHTML = `
@@ -1068,16 +1132,16 @@
             </button>
           </div>
 
-          <!-- Sub-tabs -->
+          <!-- 3 Sub-tabs -->
           <div class="flex flex-wrap gap-2 border-b border-slate-200 pb-3.5 mb-5">
             <button onclick="switchTab(this, 'tab-theory')" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-blue-900 text-white transition">
-              📖 Дэлгэрэнгүй онол
+              📖 Онол & Мэдлэг
             </button>
             <button onclick="switchTab(this, 'tab-sim')" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
-              🔬 Интерактив лаборатори
+              🔬 Туршилт (Лаборатори)
             </button>
             <button onclick="switchTab(this, 'tab-task')" class="tab-btn px-4 py-2 rounded-xl text-sm font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200 transition">
-              📝 Даалгавар & Тест
+              📝 Даалгавар (Bloom) & Тест
             </button>
           </div>
 
@@ -1091,29 +1155,65 @@
             </div>
           </div>
 
-          <!-- Tab 3: Tasks & Topic Quiz -->
+          <!-- Tab 3: Bloom's Taxonomy 3-Tier Tasks & Topic Quiz -->
           <div id="tab-task" class="tab-panel hidden space-y-6">
-            <div class="bg-slate-50 border-l-4 border-blue-600 p-5 rounded-xl space-y-4">
-              <div>
-                <h3 class="font-bold text-slate-900 text-base mb-1">Практик даалгавар 1</h3>
-                <p class="text-sm text-slate-700 mb-2">${t.task1}</p>
-                <textarea id="t1-${t.id}" rows="3" placeholder="Хариултаа энд бичнэ үү..." oninput="saveTaskAns('${t.id}')"
-                  class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">${ans1}</textarea>
-              </div>
-              ${t.task2 ? `
-              <div>
-                <h3 class="font-bold text-slate-900 text-base mb-1">Практик даалгавар 2</h3>
-                <p class="text-sm text-slate-700 mb-2">${t.task2}</p>
-                <textarea id="t2-${t.id}" rows="3" placeholder="Хариултаа энд бичнэ үү..." oninput="saveTaskAns('${t.id}')"
-                  class="w-full p-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 bg-white">${ans2}</textarea>
-              </div>` : ''}
-              <div class="text-xs text-emerald-600 font-semibold" id="saveMsg-${t.id}">
-                ${(ans1 || ans2) ? '✓ Таны хариултууд автоматаар хадгалагдсан' : ''}
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-blue-50 border border-blue-200 px-4 py-3 rounded-xl">
+              <div class="font-bold text-blue-900 text-sm">🎯 Блумын таксономийн 3 түвшний даалгавар</div>
+              <div class="text-xs font-extrabold text-blue-800 bg-white px-3 py-1 rounded-full border border-blue-200">
+                Нийт 10 оноо (2 + 3 + 5)
               </div>
             </div>
 
+            <!-- Tier 1: Remembering / Understanding (2 pts) -->
+            <div class="bg-emerald-50/50 border border-emerald-200 p-4 sm:p-5 rounded-2xl space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+                  🟢 Түвшин 1: Сэргээн санах / Ойлгох
+                </span>
+                <span class="text-xs font-extrabold text-emerald-700">2 оноо</span>
+              </div>
+              <p class="text-sm text-slate-800 font-medium leading-relaxed">${t.bloom1 || t.task1 || ''}</p>
+              <textarea id="b1-${t.id}" rows="2" placeholder="1-р түвшний хариултаа энд бичнэ үү..." oninput="saveBloomAns('${t.id}')"
+                class="w-full p-3 rounded-xl border border-emerald-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 bg-white">${b1}</textarea>
+            </div>
+
+            <!-- Tier 2: Applying / Analyzing (3 pts) -->
+            <div class="bg-amber-50/50 border border-amber-200 p-4 sm:p-5 rounded-2xl space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-amber-100 text-amber-800">
+                  🟡 Түвшин 2: Хэрэглэх / Задлан шинжлэх
+                </span>
+                <span class="text-xs font-extrabold text-amber-700">3 оноо</span>
+              </div>
+              <p class="text-sm text-slate-800 font-medium leading-relaxed">${t.bloom2 || t.task2 || ''}</p>
+              <textarea id="b2-${t.id}" rows="3" placeholder="2-р түвшний тооцоолол, шинжилгээгээ энд бичнэ үү..." oninput="saveBloomAns('${t.id}')"
+                class="w-full p-3 rounded-xl border border-amber-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500 bg-white">${b2}</textarea>
+            </div>
+
+            <!-- Tier 3: Evaluating / Creating (5 pts) -->
+            <div class="bg-purple-50/50 border border-purple-200 p-4 sm:p-5 rounded-2xl space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-purple-100 text-purple-800">
+                  🟣 Түвшин 3: Үнэлэх / Бүтээх (Практик)
+                </span>
+                <span class="text-xs font-extrabold text-purple-700">5 оноо</span>
+              </div>
+              <p class="text-sm text-slate-800 font-medium leading-relaxed">${t.bloom3 || ''}</p>
+              <textarea id="b3-${t.id}" rows="2" placeholder="Бүтээлийнхээ тухай товч тайлбар бичнэ үү..." oninput="saveBloomAns('${t.id}')"
+                class="w-full p-3 rounded-xl border border-purple-300 text-sm focus:outline-none focus:ring-2 focus:ring-purple-500 bg-white">${b3}</textarea>
+              <div class="pt-1">
+                <label class="block text-xs font-bold text-purple-900 mb-1">🔗 Хийсэн файлын холбоос (Google Drive / Docs / Sheets / Scratch линк):</label>
+                <input type="url" id="fl-${t.id}" value="${fLink}" placeholder="https://drive.google.com/..." oninput="saveBloomAns('${t.id}')"
+                  class="w-full px-3.5 py-2 rounded-xl border border-purple-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-purple-500">
+              </div>
+            </div>
+
+            <div class="text-xs text-emerald-600 font-semibold" id="saveMsg-${t.id}">
+              ${(b1 || b2 || b3 || fLink) ? '✓ Таны 3 түвшний хариулт автоматаар хадгалагдсан' : ''}
+            </div>
+
             ${t.quiz && t.quiz.length ? `
-            <div>
+            <div class="pt-2 border-t border-slate-200">
               <h3 class="font-bold text-slate-900 text-base mb-3">Өөрийгөө сорих сэдвийн тест</h3>
               <div class="space-y-3">
                 ${t.quiz.map((qObj, qIdx) => `
@@ -1167,14 +1267,18 @@
       loadTopic(currentTopicIdx);
     }
 
-    function saveTaskAns(topicId) {
-      const el1 = document.getElementById('t1-' + topicId);
-      const el2 = document.getElementById('t2-' + topicId);
-      if (el1) state.tasks1[topicId] = el1.value;
-      if (el2) state.tasks2[topicId] = el2.value;
+    function saveBloomAns(topicId) {
+      const e1 = document.getElementById('b1-' + topicId);
+      const e2 = document.getElementById('b2-' + topicId);
+      const e3 = document.getElementById('b3-' + topicId);
+      const fl = document.getElementById('fl-' + topicId);
+      if (e1) state.bloom1[topicId] = e1.value;
+      if (e2) state.bloom2[topicId] = e2.value;
+      if (e3) state.bloom3[topicId] = e3.value;
+      if (fl) state.fileLinks[topicId] = fl.value;
       saveState();
       const msg = document.getElementById('saveMsg-' + topicId);
-      if (msg) msg.textContent = "✓ Автоматаар хадгалагдлаа";
+      if (msg) msg.textContent = "✓ 3 түвшний хариулт автоматаар хадгалагдлаа";
     }
 
     function checkTopicQuiz(idx) {
@@ -1197,7 +1301,7 @@
       document.getElementById('contentArea').innerHTML = `
         <div class="bg-white border border-slate-200 rounded-2xl p-5 sm:p-7 shadow-sm">
           <h2 class="text-xl sm:text-2xl font-extrabold text-blue-900">🏆 9-р ангийн Мэдээллийн технологийн нэгдсэн шалгалт</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-5">Бүх бүлгийн агуулгыг хамарсан 12 асуулт. Дуусгаад зүүн цэсний <b>«Багшид илгээх / Хадгалах»</b> товчийг дарна уу.</p>
+          <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-5">Бүх бүлгийн агуулгыг хамарсан 10 асуулт. Дуусгаад зүүн цэсний <b>«Багшид илгээх / Хадгалах»</b> товчийг дарна уу.</p>
           <div class="space-y-3">
             ${finalExam.map((item, i) => `
               <div class="bg-slate-50 border border-slate-200 p-4 rounded-xl">
@@ -1265,8 +1369,10 @@
         completedCount: `${doneCount}/${topics.length}`,
         examScore: state.examScore || "Өгөөгүй",
         visits: state.myVisits || 1,
-        tasks1: state.tasks1,
-        tasks2: state.tasks2,
+        bloom1: state.bloom1,
+        bloom2: state.bloom2,
+        bloom3: state.bloom3,
+        fileLinks: state.fileLinks,
         topicQuizzes: state.topicQuizScores,
         updatedAt: new Date().toLocaleString('mn-MN'),
         timestamp: Date.now()
@@ -1275,15 +1381,15 @@
       if (isFirebaseLive && db) {
         try {
           const docId = `${st.cls}_${st.name.replace(/\s+/g, '_')}`;
-          await db.collection("mt9_submissions").doc(docId).set(payload);
-          showToast(`Амжилттай! <b>${st.name} (${st.cls})</b> сурагчийн дүн болон даалгавар Firebase бааз руу илгээгдлээ.`, "☁️");
+          await db.collection("mt9_submissions").doc(docId).set(payload, { merge: true });
+          showToast(`Амжилттай! <b>${st.name} (${st.cls})</b> сурагчийн Блумын 3 түвшний даалгавар ба оноо Firebase руу илгээгдлээ.`, "☁️");
         } catch (err) {
           showToast("Firebase руу илгээхэд алдаа гарлаа: " + err.message, "❌");
         }
       } else {
         let localList = JSON.parse(localStorage.getItem('mt9_demo_submissions') || "[]");
         const idx = localList.findIndex(x => x.studentName === st.name && x.className === st.cls);
-        if (idx >= 0) localList[idx] = payload;
+        if (idx >= 0) localList[idx] = { ...localList[idx], ...payload };
         else localList.push(payload);
         localStorage.setItem('mt9_demo_submissions', JSON.stringify(localList));
         showToast(`Хадгалагдлаа! <b>${st.name} (${st.cls})</b> сурагчийн тайлан <b>Багшийн удирдлагын самбар</b> дээр бүртгэгдлээ.`, "✅");
@@ -1308,23 +1414,27 @@
       const doneCount = topics.filter(t => !!state.completed[t.id]).length;
       const pct = topics.length ? Math.round((doneCount / topics.length) * 100) : 0;
 
-      let text = `📘 МЭДЭЭЛЛИЙН ТЕХНОЛОГИ IX — ГҮЙЦЭТГЭЛИЙН ТАЙЛАН\n`;
+      let text = `📘 МЭДЭЭЛЛИЙН ТЕХНОЛОГИ IX — ГҮЙЦЭТГЭЛИЙН ТАЙЛАН (BLOOM)\n`;
       text += `👤 Сурагч: ${st.name} (${st.cls})\n`;
       text += `📊 Нийт ахиц: ${pct}% (${doneCount}/${topics.length} сэдэв) | Хандалт: ${state.myVisits}\n`;
       text += `🏆 Нэгдсэн шалгалт: ${state.examScore || "Өгөөгүй"}\n`;
       text += `----------------------------------------\n`;
 
       topics.forEach(t => {
-        const a1 = (state.tasks1[t.id] || "").trim();
-        const a2 = (state.tasks2[t.id] || "").trim();
+        const a1 = (state.bloom1[t.id] || "").trim();
+        const a2 = (state.bloom2[t.id] || "").trim();
+        const a3 = (state.bloom3[t.id] || "").trim();
+        const fl = (state.fileLinks[t.id] || "").trim();
         const qScore = state.topicQuizScores[t.id] || "-";
         text += `▪ ${t.code} ${t.title} [Тест: ${qScore}]\n`;
-        text += `  1) ${a1 || "(Бичээгүй)"}\n`;
-        if (t.task2) text += `  2) ${a2 || "(Бичээгүй)"}\n`;
+        text += `  [Түвшин 1 • 2 оноо]: ${a1 || "(Бичээгүй)"}\n`;
+        text += `  [Түвшин 2 • 3 оноо]: ${a2 || "(Бичээгүй)"}\n`;
+        text += `  [Түвшин 3 • 5 оноо]: ${a3 || "(Бичээгүй)"}\n`;
+        if (fl) text += `  🔗 Файлын линк: ${fl}\n`;
       });
 
       copyTextFallback(text);
-      showToast("Бүх хариулт, оноо хуулагдлаа! Google Classroom-ийн <b>Private comments</b> эсвэл <b>Docs</b> дээр <b>Ctrl+V</b> дарж илгээнэ үү.", "📋");
+      showToast("Бүх 3 түвшний хариулт, оноо хуулагдлаа! Google Classroom-ийн <b>Private comments</b> эсвэл <b>Docs</b> дээр <b>Ctrl+V</b> дарж илгээнэ үү.", "📋");
     }
 
     function printPDFReport() {
@@ -1336,7 +1446,7 @@
 
       document.getElementById('printArea').innerHTML = `
         <h2 style="color:#1e3a8a; border-bottom:2px solid #1e3a8a; padding-bottom:6px; margin-bottom:12px; font-size:18px; font-weight:800;">
-          МЭДЭЭЛЛИЙН ТЕХНОЛОГИ IX — СУРАГЧИЙН ГҮЙЦЭТГЭЛИЙН ТАЙЛАН
+          МЭДЭЭЛЛИЙН ТЕХНОЛОГИ IX — СУРАГЧИЙН ГҮЙЦЭТГЭЛИЙН ТАЙЛАН (BLOOM)
         </h2>
         <div class="p-box" style="background:#f8fafc;">
           <p style="margin-bottom:4px;"><b>Сурагч:</b> ${st.name} &nbsp;|&nbsp; <b>Анги:</b> ${st.cls} &nbsp;|&nbsp; <b>Нэвтэрсэн тоо:</b> ${state.myVisits}</p>
@@ -1349,9 +1459,11 @@
               ${t.code}. ${t.title}
               <span style="float:right; font-weight:600; color:#0f172a; font-size:12px;">Тест: ${state.topicQuizScores[t.id] || "Өгөөгүй"}</span>
             </div>
-            <div style="margin-top:6px; font-size:13px;">
-              <div><b>Даалгавар 1:</b> ${(state.tasks1[t.id] || "").trim() || "<span style='color:#94a3b8;'>Бичээгүй</span>"}</div>
-              ${t.task2 ? `<div style="margin-top:4px;"><b>Даалгавар 2:</b> ${(state.tasks2[t.id] || "").trim() || "<span style='color:#94a3b8;'>Бичээгүй</span>"}</div>` : ''}
+            <div style="margin-top:6px; font-size:12.5px; line-height:1.5;">
+              <div><b>🟢 Түвшин 1 (Ойлгох • 2 оноо):</b> ${(state.bloom1[t.id] || "").trim() || "<span style='color:#94a3b8;'>Бичээгүй</span>"}</div>
+              <div style="margin-top:3px;"><b>🟡 Түвшин 2 (Хэрэглэх • 3 оноо):</b> ${(state.bloom2[t.id] || "").trim() || "<span style='color:#94a3b8;'>Бичээгүй</span>"}</div>
+              <div style="margin-top:3px;"><b>🟣 Түвшин 3 (Бүтээх • 5 оноо):</b> ${(state.bloom3[t.id] || "").trim() || "<span style='color:#94a3b8;'>Бичээгүй</span>"}</div>
+              ${(state.fileLinks[t.id] || "").trim() ? `<div style="margin-top:3px; color:#1d4ed8;"><b>🔗 Файлын холбоос:</b> ${state.fileLinks[t.id]}</div>` : ''}
             </div>
           </div>
         `).join('')}
@@ -1360,7 +1472,7 @@
     }
 
     // =========================================================================
-    // 9. TEACHER DASHBOARD & CURRICULUM CMS
+    // 9. TEACHER DASHBOARD (4 TABS: REPORTS, LESSON CMS, CLASS CMS, FIREBASE)
     // =========================================================================
     function openTeacherLogin() {
       document.getElementById('teacherLoginModal').classList.remove('hidden');
@@ -1408,23 +1520,26 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-5">
             <div>
               <h2 class="text-xl sm:text-2xl font-extrabold text-blue-900">👩‍🏫 Багшийн удирдлагын самбар</h2>
-              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Нийт хандалт: <b>${totalSiteVisits}</b> &nbsp;|&nbsp; Материал илгээсэн сурагч: <b>${teacherSubmissions.length}</b></p>
+              <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Нийт хандалт: <b>${totalSiteVisits}</b> &nbsp;|&nbsp; Материал илгээсэн сурагч: <b>${teacherSubmissions.length}</b> &nbsp;|&nbsp; Нийт анги: <b>${classesList.length}</b></p>
             </div>
             <button onclick="loadTopic(0)" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold">
               ← Сурагчийн харагдац руу буцах
             </button>
           </div>
 
-          <!-- Teacher Tabs -->
+          <!-- 4 Teacher Tabs -->
           <div class="flex flex-wrap gap-2 mb-6">
-            <button onclick="renderTeacherDashboard('reports')" class="px-4 py-2 rounded-xl text-sm font-semibold ${activeTab === 'reports' ? 'bg-blue-900 text-white' : 'bg-slate-100 text-slate-700'}">
+            <button onclick="renderTeacherDashboard('reports')" class="px-4 py-2 rounded-xl text-sm font-semibold ${activeTab === 'reports' ? 'bg-blue-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
               📊 Сурагчдын тайлан ба Хандалт
             </button>
-            <button onclick="renderTeacherDashboard('cms')" class="px-4 py-2 rounded-xl text-sm font-semibold ${activeTab === 'cms' ? 'bg-blue-900 text-white' : 'bg-slate-100 text-slate-700'}">
+            <button onclick="renderTeacherDashboard('cms')" class="px-4 py-2 rounded-xl text-sm font-semibold ${activeTab === 'cms' ? 'bg-blue-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
               ✏️ Хичээл засах / Нэмэх / Хасах
             </button>
-            <button onclick="renderTeacherDashboard('setup')" class="px-4 py-2 rounded-xl text-sm font-semibold ${activeTab === 'setup' ? 'bg-blue-900 text-white' : 'bg-slate-100 text-slate-700'}">
-              ⚙️ Firebase & 9-р ангийн сайт холбох
+            <button onclick="renderTeacherDashboard('classes')" class="px-4 py-2 rounded-xl text-sm font-semibold ${activeTab === 'classes' ? 'bg-blue-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              🏫 Анги удирдах
+            </button>
+            <button onclick="renderTeacherDashboard('setup')" class="px-4 py-2 rounded-xl text-sm font-semibold ${activeTab === 'setup' ? 'bg-blue-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              ⚙️ Firebase & Сайт холбох
             </button>
           </div>
 
@@ -1434,9 +1549,11 @@
 
       if (activeTab === 'reports') renderTeacherReportsTab();
       else if (activeTab === 'cms') renderTeacherCMSTab();
+      else if (activeTab === 'classes') renderTeacherClassesTab();
       else renderTeacherSetupTab();
     }
 
+    // Tab 1: Reports & Visits
     function renderTeacherReportsTab() {
       const filtered = selectedClassFilter === "ALL"
         ? teacherSubmissions
@@ -1448,11 +1565,7 @@
             <span class="text-xs font-bold text-slate-600">Анги шүүх:</span>
             <select onchange="selectedClassFilter=this.value; renderTeacherReportsTab()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-sm bg-white">
               <option value="ALL" ${selectedClassFilter==='ALL'?'selected':''}>Бүх анги (${teacherSubmissions.length})</option>
-              <option value="9А" ${selectedClassFilter==='9А'?'selected':''}>9А анги</option>
-              <option value="9Б" ${selectedClassFilter==='9Б'?'selected':''}>9Б анги</option>
-              <option value="9В" ${selectedClassFilter==='9В'?'selected':''}>9В анги</option>
-              <option value="9Г" ${selectedClassFilter==='9Г'?'selected':''}>9Г анги</option>
-              <option value="9Д" ${selectedClassFilter==='9Д'?'selected':''}>9Д анги</option>
+              ${classesList.map(c => `<option value="${c}" ${selectedClassFilter===c?'selected':''}>${c} анги</option>`).join('')}
             </select>
           </div>
           <div class="flex flex-wrap gap-2">
@@ -1470,8 +1583,8 @@
                 <th class="p-3 border-b">Сурагчийн нэр</th>
                 <th class="p-3 border-b">Ахиц</th>
                 <th class="p-3 border-b">Шалгалт</th>
+                <th class="p-3 border-b">Багшийн үнэлгээ</th>
                 <th class="p-3 border-b">Хандалт</th>
-                <th class="p-3 border-b">Илгээсэн огноо</th>
                 <th class="p-3 border-b">Үйлдэл</th>
               </tr>
             </thead>
@@ -1483,11 +1596,13 @@
                     <td class="p-3 font-semibold">${s.studentName}</td>
                     <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs">${s.progressPct}% (${s.completedCount || ''})</span></td>
                     <td class="p-3 font-bold">${s.examScore}</td>
-                    <td class="p-3 text-slate-600">${s.visits || 1} удаа</td>
-                    <td class="p-3 text-xs text-slate-500">${s.updatedAt}</td>
                     <td class="p-3">
-                      <button onclick="viewStudentSubmission(${idx})" class="px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 font-semibold text-xs">
-                        Хариулт харах
+                      ${s.teacherGrade ? `<span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 font-bold text-xs">${s.teacherGrade}</span>` : '<span class="text-xs text-slate-400">Үнэлээгүй</span>'}
+                    </td>
+                    <td class="p-3 text-slate-600 text-xs">${s.visits || 1} удаа</td>
+                    <td class="p-3">
+                      <button onclick="viewStudentSubmission(${idx})" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 font-semibold text-xs">
+                        Шалгах & Оноо тавих
                       </button>
                     </td>
                   </tr>
@@ -1499,35 +1614,92 @@
       `;
     }
 
+    let activeGradingStudent = null;
+
     function viewStudentSubmission(filteredIdx) {
       const filtered = selectedClassFilter === "ALL"
         ? teacherSubmissions
         : teacherSubmissions.filter(s => s.className === selectedClassFilter);
       const s = filtered[filteredIdx];
       if (!s) return;
+      activeGradingStudent = s;
 
-      document.getElementById('sdTitle').textContent = `${s.studentName} (${s.className}) — Гүйцэтгэл`;
+      document.getElementById('sdTitle').textContent = `${s.studentName} (${s.className}) — Блумын 3 түвшний гүйцэтгэл`;
       document.getElementById('sdMeta').textContent = `Ахиц: ${s.progressPct}% | Шалгалт: ${s.examScore} | Илгээсэн: ${s.updatedAt}`;
 
-      document.getElementById('sdBody').innerHTML = topics.map(t => {
-        const a1 = (s.tasks1 && s.tasks1[t.id]) ? s.tasks1[t.id] : "";
-        const a2 = (s.tasks2 && s.tasks2[t.id]) ? s.tasks2[t.id] : "";
-        const q = (s.topicQuizzes && s.topicQuizzes[t.id]) ? s.topicQuizzes[t.id] : "Өгөөгүй";
-        return `
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="flex justify-between items-center font-bold text-blue-900 mb-1.5">
-              <span>${t.code}. ${t.title}</span>
-              <span class="text-xs bg-white px-2.5 py-0.5 rounded-full border border-slate-200 text-slate-700">Сэдвийн тест: ${q}</span>
-            </div>
-            <div class="text-xs text-slate-600 mb-1"><b>Даалгавар 1:</b> ${a1 || '<span class="text-slate-400">Хариулт бичээгүй</span>'}</div>
-            ${t.task2 ? `<div class="text-xs text-slate-600"><b>Даалгавар 2:</b> ${a2 || '<span class="text-slate-400">Хариулт бичээгүй</span>'}</div>` : ''}
+      document.getElementById('sdBody').innerHTML = `
+        <div class="p-4 rounded-xl bg-purple-50 border border-purple-200 flex flex-col sm:flex-row sm:items-end gap-3">
+          <div class="w-full sm:w-40">
+            <label class="block text-xs font-bold text-purple-900 mb-1">🏅 Багшийн нийт оноо / дүн</label>
+            <input type="text" id="tgScoreInput" value="${s.teacherGrade || ''}" placeholder="жнь: 95% (A)"
+              class="w-full px-3 py-2 rounded-xl border border-purple-300 text-sm bg-white font-bold">
           </div>
-        `;
-      }).join('');
+          <div class="flex-1">
+            <label class="block text-xs font-bold text-purple-900 mb-1">💬 Багшийн санал / Зөвлөмж</label>
+            <input type="text" id="tgNoteInput" value="${s.teacherNote || ''}" placeholder="Сайн хийсэн байна, 3-р түвшний файлаа шалгаарай..."
+              class="w-full px-3 py-2 rounded-xl border border-purple-300 text-sm bg-white">
+          </div>
+          <button onclick="saveTeacherGrade()" class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold shrink-0">
+            💾 Үнэлгээ хадгалах
+          </button>
+        </div>
+
+        ${topics.map(t => {
+          const a1 = (s.bloom1 && s.bloom1[t.id]) ? s.bloom1[t.id] : "";
+          const a2 = (s.bloom2 && s.bloom2[t.id]) ? s.bloom2[t.id] : "";
+          const a3 = (s.bloom3 && s.bloom3[t.id]) ? s.bloom3[t.id] : "";
+          const fl = (s.fileLinks && s.fileLinks[t.id]) ? s.fileLinks[t.id] : "";
+          const q = (s.topicQuizzes && s.topicQuizzes[t.id]) ? s.topicQuizzes[t.id] : "Өгөөгүй";
+          return `
+            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
+              <div class="flex justify-between items-center font-bold text-blue-900">
+                <span>${t.code}. ${t.title}</span>
+                <span class="text-xs bg-white px-2.5 py-0.5 rounded-full border border-slate-200 text-slate-700">Тест: ${q}</span>
+              </div>
+              <div class="text-xs text-slate-700"><span class="font-bold text-emerald-700">[Түвшин 1 • 2 оноо]:</span> ${a1 || '<span class="text-slate-400">Бичээгүй</span>'}</div>
+              <div class="text-xs text-slate-700"><span class="font-bold text-amber-700">[Түвшин 2 • 3 оноо]:</span> ${a2 || '<span class="text-slate-400">Бичээгүй</span>'}</div>
+              <div class="text-xs text-slate-700"><span class="font-bold text-purple-700">[Түвшин 3 • 5 оноо]:</span> ${a3 || '<span class="text-slate-400">Бичээгүй</span>'}</div>
+              ${fl ? `<div class="text-xs pt-1"><a href="${fl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 font-bold hover:underline">🔗 Хавсаргасан файл нээх</a></div>` : ''}
+            </div>
+          `;
+        }).join('')}
+      `;
 
       const modal = document.getElementById('studentDetailModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
+    }
+
+    async function saveTeacherGrade() {
+      if (!activeGradingStudent) return;
+      const gradeVal = document.getElementById('tgScoreInput').value.trim();
+      const noteVal = document.getElementById('tgNoteInput').value.trim();
+
+      activeGradingStudent.teacherGrade = gradeVal;
+      activeGradingStudent.teacherNote = noteVal;
+
+      if (isFirebaseLive && db) {
+        try {
+          const docId = `${activeGradingStudent.className}_${activeGradingStudent.studentName.replace(/\s+/g, '_')}`;
+          await db.collection("mt9_submissions").doc(docId).set({
+            teacherGrade: gradeVal,
+            teacherNote: noteVal
+          }, { merge: true });
+        } catch (e) {
+          console.error(e);
+        }
+      } else {
+        let localList = JSON.parse(localStorage.getItem('mt9_demo_submissions') || "[]");
+        const idx = localList.findIndex(x => x.studentName === activeGradingStudent.studentName && x.className === activeGradingStudent.className);
+        if (idx >= 0) {
+          localList[idx].teacherGrade = gradeVal;
+          localList[idx].teacherNote = noteVal;
+          localStorage.setItem('mt9_demo_submissions', JSON.stringify(localList));
+        }
+      }
+
+      renderTeacherReportsTab();
+      showToast(`<b>${activeGradingStudent.studentName}</b> сурагчийн үнэлгээ (${gradeVal}) хадгалагдлаа!`, "🏅");
     }
 
     function closeStudentDetail() {
@@ -1538,9 +1710,9 @@
 
     function exportTeacherCSV() {
       if (!teacherSubmissions.length) return showToast("Татах өгөгдөл одоогоор алга байна.", "⚠️");
-      let csv = "\uFEFFАнги,Сурагчийн нэр,Судалсан ахиц (%),Нэгдсэн шалгалт,Хандалтын тоо,Илгээсэн огноо\n";
+      let csv = "\uFEFFАнги,Сурагчийн нэр,Судалсан ахиц (%),Нэгдсэн шалгалт,Багшийн үнэлгээ,Багшийн санал,Хандалтын тоо,Илгээсэн огноо\n";
       teacherSubmissions.forEach(s => {
-        csv += `"${s.className}","${s.studentName}","${s.progressPct}%","${s.examScore}","${s.visits || 1}","${s.updatedAt}"\n`;
+        csv += `"${s.className}","${s.studentName}","${s.progressPct}%","${s.examScore}","${s.teacherGrade || '-'}","${(s.teacherNote || '').replace(/"/g, '""')}","${s.visits || 1}","${s.updatedAt}"\n`;
       });
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement("a");
@@ -1582,9 +1754,7 @@
       window.print();
     }
 
-    // =========================================================================
-    // 10. TEACHER CURRICULUM CMS (EDIT / ADD / DELETE LESSONS)
-    // =========================================================================
+    // Tab 2: Curriculum CMS (Edit / Add / Delete Lessons)
     let editingTopicIdx = null;
 
     function renderTeacherCMSTab() {
@@ -1636,8 +1806,9 @@
         igcse: "IGCSE ICT",
         theory: "<h3>1. Шинэ сэдвийн тайлбар</h3><p>Хичээлийн агуулгаа энд бичнэ үү...</p>",
         simId: "",
-        task1: "Даалгавар 1: ",
-        task2: "",
+        bloom1: "Түвшин 1 (Ойлгох): ",
+        bloom2: "Түвшин 2 (Хэрэглэх): ",
+        bloom3: "Түвшин 3 (Бүтээх): ",
         quiz: []
       } : topics[idx];
 
@@ -1667,14 +1838,19 @@
           <label class="block text-xs font-semibold mb-1">Онолын агуулга (HTML эсвэл энгийн текст)</label>
           <textarea id="edTheory" rows="6" class="w-full p-3 rounded-xl border border-slate-300 text-xs font-mono bg-white">${t.theory.trim()}</textarea>
         </div>
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="space-y-2.5 bg-white p-3.5 rounded-xl border border-blue-200">
+          <div class="text-xs font-extrabold text-blue-900">🎯 Блумын таксономийн 3 түвшний даалгавар (2 + 3 + 5 = 10 оноо)</div>
           <div>
-            <label class="block text-xs font-semibold mb-1">Даалгавар 1</label>
-            <input type="text" id="edTask1" value="${t.task1 || ''}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+            <label class="block text-xs font-semibold text-emerald-800 mb-1">🟢 Түвшин 1: Сэргээн санах / Ойлгох (2 оноо)</label>
+            <input type="text" id="edBloom1" value="${t.bloom1 || t.task1 || ''}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-slate-50">
           </div>
           <div>
-            <label class="block text-xs font-semibold mb-1">Даалгавар 2 (заавал биш)</label>
-            <input type="text" id="edTask2" value="${t.task2 || ''}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
+            <label class="block text-xs font-semibold text-amber-800 mb-1">🟡 Түвшин 2: Хэрэглэх / Задлан шинжлэх (3 оноо)</label>
+            <input type="text" id="edBloom2" value="${t.bloom2 || t.task2 || ''}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-slate-50">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-purple-800 mb-1">🟣 Түвшин 3: Үнэлэх / Бүтээх — Практик (5 оноо)</label>
+            <input type="text" id="edBloom3" value="${t.bloom3 || ''}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-slate-50">
           </div>
         </div>
         <div class="flex justify-end gap-2 pt-2">
@@ -1696,14 +1872,15 @@
         title: title,
         enTitle: document.getElementById('edEn').value.trim(),
         theory: document.getElementById('edTheory').value,
-        task1: document.getElementById('edTask1').value.trim(),
-        task2: document.getElementById('edTask2').value.trim()
+        bloom1: document.getElementById('edBloom1').value.trim(),
+        bloom2: document.getElementById('edBloom2').value.trim(),
+        bloom3: document.getElementById('edBloom3').value.trim()
       };
 
       if (editingTopicIdx === -1) topics.push(updatedObj);
       else topics[editingTopicIdx] = updatedObj;
 
-      await persistCurriculumChanges();
+      await persistCurriculumAndClasses();
       renderTeacherCMSTab();
       renderSidebar();
       showToast("Хичээлийн өөрчлөлт амжилттай хадгалагдлаа!", "✅");
@@ -1712,7 +1889,7 @@
     async function deleteTopic(idx) {
       if (topics.length <= 1) return showToast("Хамгийн багадаа 1 хичээл үлдэх ёстой.", "⚠️");
       topics.splice(idx, 1);
-      await persistCurriculumChanges();
+      await persistCurriculumAndClasses();
       renderTeacherCMSTab();
       renderSidebar();
       showToast("Сэдэв устгагдлаа.", "🗑️");
@@ -1720,35 +1897,107 @@
 
     async function resetDefaultCurriculum() {
       topics = JSON.parse(JSON.stringify(defaultTopics));
-      await persistCurriculumChanges();
+      await persistCurriculumAndClasses();
       renderTeacherCMSTab();
       renderSidebar();
       showToast("Үндэсний хөтөлбөрийн анхны 7 сэдэв сэргээгдлээ.", "🔄");
     }
 
-    async function persistCurriculumChanges() {
+    // Tab 3: Class Management (Add / Remove Classes)
+    function renderTeacherClassesTab() {
+      document.getElementById('teacherTabBody').innerHTML = `
+        <div class="space-y-5">
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
+            <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-1">Шинэ анги нэмэх</h4>
+            <p class="text-xs text-slate-500 mb-3">Жишээ нь: <b>9Е</b>, <b>9Ё</b>, эсвэл <b>IGCSE-9</b> гэж бичээд нэмнэ үү.</p>
+            <div class="flex flex-wrap gap-2.5">
+              <input type="text" id="newClassInput" placeholder="Ангийн нэр (жнь: 9Е)..." onkeydown="if(event.key==='Enter') addNewClass()"
+                class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white w-56 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <button onclick="addNewClass()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold">
+                ➕ Нэмэх
+              </button>
+              <button onclick="resetDefaultClasses()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-600 text-xs font-semibold ml-auto">
+                Анхны ангиудыг сэргээх
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="font-bold text-slate-800 text-sm mb-3">Бүртгэлтэй ангиуд (${classesList.length})</h4>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+              ${classesList.map((cls, idx) => `
+                <div class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 bg-white shadow-2xs">
+                  <div class="font-extrabold text-blue-900 text-base">${cls} <span class="text-xs font-normal text-slate-500">анги</span></div>
+                  <button onclick="removeClass(${idx})" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold">
+                    Хасах
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function addNewClass() {
+      const inp = document.getElementById('newClassInput');
+      const val = inp.value.trim();
+      if (!val) return showToast("Ангийн нэрийг бичнэ үү!", "⚠️");
+      if (classesList.includes(val)) return showToast(`<b>${val}</b> анги аль хэдийн бүртгэлтэй байна.`, "⚠️");
+
+      classesList.push(val);
+      inp.value = "";
+      await persistCurriculumAndClasses();
+      renderClassDropdown();
+      renderTeacherClassesTab();
+      showToast(`<b>${val}</b> анги амжилттай нэмэгдлээ!`, "✅");
+    }
+
+    async function removeClass(idx) {
+      if (classesList.length <= 1) {
+        return showToast("Хамгийн багадаа 1 анги үлдэх ёстой.", "⚠️");
+      }
+      const removed = classesList[idx];
+      classesList.splice(idx, 1);
+      if (selectedClassFilter === removed) selectedClassFilter = "ALL";
+      await persistCurriculumAndClasses();
+      renderClassDropdown();
+      renderTeacherClassesTab();
+      showToast(`<b>${removed}</b> анги хасагдлаа.`, "🗑️");
+    }
+
+    async function resetDefaultClasses() {
+      classesList = [...defaultClasses];
+      selectedClassFilter = "ALL";
+      await persistCurriculumAndClasses();
+      renderClassDropdown();
+      renderTeacherClassesTab();
+      showToast("Анхдагч ангиуд (9А–9Д) сэргээгдлээ.", "🔄");
+    }
+
+    async function persistCurriculumAndClasses() {
       localStorage.setItem('mt9_curriculum_data', JSON.stringify(topics));
+      localStorage.setItem('mt9_classes_list', JSON.stringify(classesList));
       if (isFirebaseLive && db) {
         try {
           await db.collection("mt9_curriculum").doc("main").set({
             topics: topics,
+            classes: classesList,
             updatedAt: new Date().toLocaleString('mn-MN')
           });
         } catch (e) {
-          console.error("Failed to sync curriculum to Firebase:", e);
+          console.error("Failed to sync curriculum/classes to Firebase:", e);
         }
       }
     }
 
-    // =========================================================================
-    // 11. TEACHER SETUP TAB (FIREBASE & 9TH GRADE SITE INTEGRATION GUIDE)
-    // =========================================================================
+    // Tab 4: Firebase & Site Integration
     function renderTeacherSetupTab() {
       document.getElementById('teacherTabBody').innerHTML = `
         <div class="space-y-6 text-sm text-slate-700">
           <div class="p-4 rounded-xl bg-blue-50 border border-blue-200">
             <h4 class="font-bold text-blue-900 text-base mb-2">1. Firebase холбох (Код засахгүйгээр шууд тохируулах)</h4>
-            <p class="mb-2">Firebase Console (<code>console.firebase.google.com</code>) дээрээс үүсгэсэн Web App-ийн <code>firebaseConfig</code> объектын утгуудыг доор оруулаад хадгалбал шууд холбогдоно (эсвэл <code>index.html</code> файлын <code>defaultFirebaseConfig</code> хэсэгт хуулж тавина):</p>
+            <p class="mb-2">Firebase Console (<code>console.firebase.google.com</code>) дээрээс үүсгэсэн Web App-ийн <code>firebaseConfig</code> объектын утгуудыг доор оруулаад хадгалбал шууд холбогдоно:</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-3">
               <input type="text" id="fbApiKey" value="${activeFirebaseConfig.apiKey || ''}" placeholder="apiKey (жнь: AIzaSy...)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
               <input type="text" id="fbProjectId" value="${activeFirebaseConfig.projectId || ''}" placeholder="projectId (жнь: mt9-school)" class="px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
@@ -1761,11 +2010,10 @@
           </div>
 
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <h4 class="font-bold text-slate-900 text-base">2. 9-р ангийн вэб сайт (Google Sites / GitHub) дээр хэрхэн холбох вэ?</h4>
+            <h4 class="font-bold text-slate-900 text-base">2. 9-р ангийн вэб сайт (Google Sites / GitHub Pages) дээр холбох</h4>
             <ul class="list-disc pl-5 space-y-1.5">
-              <li><b>GitHub Pages дээр:</b> Энэ <code>index.html</code> файлыг GitHub repository руугаа оруулахад <code>https://таны-нэр.github.io/mt9/</code> гэсэн холбоос үүснэ.</li>
-              <li><b>Google Sites (Сургуулийн / Ангийн сайт) дээр:</b> Google Sites руугаа ороод баруун цэснээс <b>Insert → Embed (Оруулах)</b> дарж дээрх GitHub холбоосоо хуулж тавихад вэб сайт дотор шууд бүтнээрээ харагдана.</li>
-              <li><b>Цэсэнд холбох:</b> Сайтынхаа <i>"9-р анги"</i> цэс дээр энэ холбоосыг товч (Button) болгон байрлуулж болно.</li>
+              <li><b>GitHub Pages:</b> Энэ <code>index.html</code> файлыг GitHub repository руугаа оруулахад <code>https://таны-нэр.github.io/mt9/</code> холбоос үүснэ.</li>
+              <li><b>Google Sites:</b> Сургуулийнхаа Google Sites руу орж <b>Insert → Embed</b> дарж дээрх GitHub холбоосоо хуулж тавихад вэб сайт дотор шууд бүтнээрээ харагдана.</li>
             </ul>
           </div>
         </div>
@@ -1785,19 +2033,19 @@
       localStorage.setItem('mt9_custom_fb_config', JSON.stringify(cfg));
       activeFirebaseConfig = cfg;
       initFirebase();
-      syncCurriculumFromFirebase();
+      syncConfigFromFirebase();
       showToast("Firebase тохиргоо хадгалагдаж, холболт идэвхэжлээ!", "🟢");
     }
 
     // =========================================================================
-    // 12. BOOT APPLICATION
+    // 10. BOOT APPLICATION
     // =========================================================================
+    renderClassDropdown();
     document.getElementById('stName').value = state.name;
-    document.getElementById('stClass').value = state.className;
     updateProgressUI();
     loadTopic(0);
     trackVisit();
-    syncCurriculumFromFirebase();
+    syncConfigFromFirebase();
   </script>
 </body>
 </html>
