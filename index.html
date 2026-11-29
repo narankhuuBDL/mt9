@@ -137,7 +137,7 @@
   </div>
 
   <!-- Sidebar Navigation -->
-  <aside id="sidebar" class="hidden lg:flex flex-col w-full lg:w-80 bg-slate-900 text-slate-100 lg:fixed lg:inset-y-0 lg:left-0 overflow-y-auto z-20 shadow-xl">
+  <aside id="sidebar" class="hidden lg:flex flex-col w-full lg:w-80 lg:shrink-0 bg-slate-900 text-slate-100 lg:sticky lg:top-0 lg:h-screen overflow-y-auto z-20 shadow-xl">
     <div class="p-5 border-b border-slate-800 hidden lg:block">
       <h1 class="text-lg font-extrabold text-blue-400 tracking-tight">Мэдээллийн технологи IX</h1>
       <p class="text-xs text-slate-400 mt-1">Үндэсний хөтөлбөр <span class="en-term text-blue-300">& IGCSE ICT (0417)</span></p>
@@ -182,6 +182,9 @@
           <span>📄</span> PDF татах
         </button>
       </div>
+      <button onclick="openTextbookModal()" class="w-full py-2 px-3 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 font-semibold text-xs transition flex items-center justify-center gap-1.5">
+        <span>📚</span> Сурах бичиг татах (PDF)
+      </button>
       <div class="grid grid-cols-2 gap-2">
         <button onclick="copySiteLink()" class="py-2 px-2.5 rounded-xl bg-indigo-900/80 hover:bg-indigo-800 border border-indigo-700/60 text-indigo-200 font-semibold text-xs transition flex items-center justify-center gap-1" title="Сурагчдад өгөх линк хуулах">
           <span>🔗</span> Сайтын линк
@@ -194,8 +197,8 @@
   </aside>
 
   <!-- Main Workspace -->
-  <main class="lg:ml-80 flex-1 p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto">
-    <!-- Top Student Profile & Connection Status Bar -->
+  <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-5xl w-full mx-auto">
+    <!-- Top Student Login & Connection Status Bar -->
     <div id="topBar" class="bg-white border border-slate-200 rounded-2xl p-4 mb-6 shadow-sm space-y-3">
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div class="flex flex-wrap items-center gap-2.5">
@@ -203,9 +206,21 @@
             class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 font-bold text-blue-900">
           </select>
           <input type="text" id="stName" placeholder="Сурагчийн овог, нэр..." oninput="saveProfile()"
-            class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-48 sm:w-56" />
-          <input type="password" id="stPin" placeholder="Сурагчийн код (PIN)" maxlength="8" oninput="onPinLookup9()"
-            class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-40" />
+            class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 w-44 sm:w-52" />
+          <input type="password" id="stPin" placeholder="Нууц код (PIN)..." maxlength="10"
+            oninput="onPinLookup9()" onkeydown="if(event.key==='Enter') loginStudent9()"
+            class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm font-mono font-bold focus:outline-none focus:ring-2 focus:ring-blue-500 w-36 sm:w-40" />
+          <button onclick="loginStudent9()"
+            class="px-4 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold shadow-xs transition">
+            🔑 Нэвтрэх
+          </button>
+          <span id="loggedStudentBadge" class="hidden px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold flex items-center gap-1.5">
+            <span id="loggedStudentLabel"></span>
+            <button onclick="logoutStudent9()" title="Гарах" class="text-slate-400 hover:text-rose-600 font-extrabold ml-1">✕</button>
+          </span>
+          <button onclick="openStudentGuideModal()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
+            ❓ Заавар
+          </button>
         </div>
         <div class="flex items-center gap-2 flex-wrap">
           <span id="fbStatusBadge" class="text-xs font-semibold px-3 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
@@ -235,7 +250,7 @@
   <div id="teacherLoginModal" class="modal-backdrop fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-40 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200">
       <h3 class="text-lg font-extrabold text-blue-900 mb-1">👩‍🏫 Багшийн удирдлагын самбар</h3>
-      <p class="text-xs text-slate-500 mb-4">Сурагчдын тайлан харах, хичээл болон анги удирдахын тулд багшийн нууц кодыг оруулна уу. <i>(Нууц код: <b>admin2026</b>)</i></p>
+      <p class="text-xs text-slate-500 mb-4">Сурагчдын тайлан харах, хичээл болон анги удирдахын тулд багшийн нууц кодыг оруулна уу.</p>
       <input type="password" id="teacherPassInput" placeholder="Нууц код..." onkeydown="if(event.key==='Enter') verifyTeacher()"
         class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500" />
       <div class="flex justify-end gap-2">
@@ -262,6 +277,47 @@
     </div>
   </div>
 
+  <!-- Student Login Guide Modal -->
+  <div id="studentGuideModal" class="modal-backdrop fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-extrabold text-blue-900">🎓 Сурагч нэвтрэх ба Ашиглах заавар</h3>
+        <button onclick="closeModalById('studentGuideModal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600">✕</button>
+      </div>
+      <ol class="space-y-2.5 text-sm text-slate-700 list-decimal pl-5">
+        <li><b>Нэвтрэх:</b> Дээд самбар дээр өөрийн <b>Ангиа</b> сонгож, <b>Овог, нэр</b> болон багшаас өгсөн <b>Нууц код (PIN)</b>-ийг оруулаад <b>«🔑 Нэвтрэх»</b> товчийг дарна. <i>(Таны өмнөх ахиц, даалгавар автоматаар сэргэнэ.)</i></li>
+        <li><b>Хичээл судлах:</b> Зүүн цэснээс сэдвээ сонгоод <b>«📖 Онол & Мэдлэг»</b>-ийг уншиж, <b>«🔬 Туршилт»</b> хэсэгт дадлага хийгээд баруун дээд буланд байгаа <b>«Үзсэн гэж тэмдэглэх»</b> товчийг дарна.</li>
+        <li><b>Даалгавар ба Тест:</b> <b>«📝 Даалгавар (Bloom) & Тест»</b> таб дээр Блумын 3 түвшний асуултад хариулж, сэдвийн тестээ бөглөнө.</li>
+        <li><b>Багшид илгээх:</b> Ажлаа дуусаад зүүн доод буланд байгаа ногоон <b>«☁️ Багшид илгээх / Хадгалах»</b> товчийг заавал дарна.</li>
+      </ol>
+      <div class="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
+        💡 <b>Санамж:</b> Хэрэв нууц кодоо мартсан бол багшаасаа асуугаарай.
+      </div>
+      <div class="flex justify-end">
+        <button onclick="closeModalById('studentGuideModal')" class="px-5 py-2 rounded-xl bg-blue-900 text-white text-sm font-bold">Ойлголоо</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Textbook Download Modal -->
+  <div id="textbookModal" class="modal-backdrop fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
+      <div class="flex justify-between items-center border-b border-slate-100 pb-3">
+        <h3 class="text-lg font-extrabold text-blue-900">📚 9-р ангийн Цахим Сурах Бичиг</h3>
+        <button onclick="closeModalById('textbookModal')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 font-bold text-slate-600">✕</button>
+      </div>
+      <p class="text-sm text-slate-600">Доорх холбоосоор 9-р ангийн Мэдээллийн технологийн сурах бичгийг онлайн үзэх болон PDF хэлбэрээр татаж авах боломжтой:</p>
+      <a id="customBookLinkBtn" href="https://econtent.edu.mn/book/9rAngi" target="_blank" rel="noopener noreferrer"
+        class="block p-4 rounded-xl bg-blue-50 hover:bg-blue-100 border border-blue-200 transition">
+        <div class="font-bold text-blue-900 text-sm">📖 Сурах бичиг нээх / татах (PDF)</div>
+        <div id="bookUrlSubtitle" class="text-xs text-blue-700 truncate mt-1">https://econtent.edu.mn/book/9rAngi</div>
+      </a>
+      <div class="flex justify-end">
+        <button onclick="closeModalById('textbookModal')" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-600 text-xs font-bold">Хаах</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Firebase Compat SDK -->
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
@@ -269,16 +325,16 @@
 
   <script>
     // =========================================================================
-    // 2. FIREBASE INITIALIZATION (SHARED DIRECTORY WITH ict8-a6b74)
+    // 2. FIREBASE INITIALIZATION (ict9-28584)
     // =========================================================================
     const defaultFirebaseConfig = {
-      apiKey: "AIzaSyAFqbunHrJHwztwu_gwDwb7WsiM1UcL854",
-      authDomain: "ict8-a6b74.firebaseapp.com",
-      projectId: "ict8-a6b74",
-      storageBucket: "ict8-a6b74.firebasestorage.app",
-      messagingSenderId: "559030824505",
-      appId: "1:559030824505:web:d8bf856151ae9dbb0927e8",
-      measurementId: "G-412KVH5HCS"
+      apiKey: "AIzaSyCUURO3qsyKo4ybCu_eOcmeEJtYMsYYKSc",
+      authDomain: "ict9-28584.firebaseapp.com",
+      projectId: "ict9-28584",
+      storageBucket: "ict9-28584.firebasestorage.app",
+      messagingSenderId: "64129206656",
+      appId: "1:64129206656:web:5f2b3c4e55446b9098d965",
+      measurementId: "G-8GM1WB3QK6"
     };
 
     let activeFirebaseConfig = defaultFirebaseConfig;
@@ -286,8 +342,10 @@
       const savedFb = localStorage.getItem('mt9_custom_fb_config');
       if (savedFb) {
         const parsedFb = JSON.parse(savedFb);
-        if (parsedFb && parsedFb.apiKey && parsedFb.projectId) {
+        if (parsedFb && parsedFb.apiKey && parsedFb.projectId === "ict9-28584") {
           activeFirebaseConfig = parsedFb;
+        } else {
+          localStorage.removeItem('mt9_custom_fb_config');
         }
       }
     } catch (e) {}
@@ -296,7 +354,7 @@
     let auth = null;
     let isFirebaseLive = false;
 
-    function initFirebase() {
+    async function initFirebase() {
       if (activeFirebaseConfig && activeFirebaseConfig.apiKey && activeFirebaseConfig.projectId) {
         try {
           if (!firebase.apps.length) {
@@ -304,13 +362,19 @@
           }
           db = firebase.firestore();
           auth = firebase.auth();
-          auth.signInAnonymously().catch(() => {});
+          try {
+            await auth.signInAnonymously();
+          } catch (authErr) {
+            console.warn("Anonymous auth warning:", authErr);
+            grade9SyncError = "Firebase Authentication дээр Anonymous нэвтрэлт хаалттай байна (" + (authErr.code || authErr.message) + ").";
+          }
           isFirebaseLive = true;
 
           const badge = document.getElementById('fbStatusBadge');
-          badge.innerHTML = `🟢 9-р анги Cloud (${activeFirebaseConfig.projectId})`;
+          badge.innerHTML = `🟢 9-р анги Cloud (Холбогдсон)`;
           badge.className = "text-xs font-semibold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200";
           startRealtimeListeners9();
+          syncConfigFromFirebase();
         } catch (err) {
           console.error("Firebase init failed:", err);
         }
@@ -326,61 +390,66 @@
     const defaultTopics = [
       {
         id: "t_1_1",
-        chapter: "Бүлэг 1: Мэдээлэл ба Компьютер",
+        chapter: "Бүлэг 1: Мэдээлэл",
         code: "1.1",
-        title: "Мэдээллийн аюулгүй байдал ба Загварчлал",
-        enTitle: "(Information Security & Modelling)",
-        igcse: "IGCSE ICT: Section 8 & 7",
+        title: "Мэдээллийн загварчлал ба Кодчилол",
+        enTitle: "(Information Modelling & Encoding)",
+        igcse: "IGCSE ICT: Section 7 & 1",
         theory: `
-          <h3>1. Мэдээллийн аюулгүй байдлын CIA гурвал</h3>
+          <h3>1. Мэдээллийн загвар ба Компьютерын загварчлал <span class="en-term">(Computer Modelling)</span></h3>
+          <p>Бодит обьект, үйл явцын гол шинж чанарыг ялган авч математик томьёо, хүснэгт, схемээр илэрхийлэхийг <b>загварчлал</b> гэнэ. Бодит амьдрал дээр туршихад өндөр зардалтай эсвэл эрсдэлтэй үйл явцыг (санхүүгийн тооцоо, цаг агаар, нислэгийн симулятор, гүүр барилгын ачаалал) компьютерт дуурайлган туршина.</p>
+          <h3>2. Мэдээллийг кодлох ба Хэмжих нэгжүүд</h3>
           <ul>
-            <li><b>Нууцлал <span class="en-term">(Confidentiality)</span>:</b> Зөвхөн зөвшөөрөгдсөн хэрэглэгч мэдээлэлд хандах эрхтэй байх (нууц үг, шифрлэлт).</li>
-            <li><b>Бүрэн бүтэн байдал <span class="en-term">(Integrity)</span>:</b> Мэдээлэл зөвшөөрөлгүй өөрчлөгдөөгүй, үнэн зөв хадгалагдах.</li>
-            <li><b>Бэлэн байдал <span class="en-term">(Availability)</span>:</b> Шаардлагатай үед систем, мэдээлэл тасалдалгүй ажиллах.</li>
+            <li><b>Хоёртын кодчилол <span class="en-term">(Binary)</span>:</b> Компьютер бүх тоо, бичвэр, зураг, дууг <code>0</code> ба <code>1</code>-ийн дарааллаар хадгална.</li>
+            <li><b>ASCII ба Unicode (UTF-8):</b> Монгол кирилл үсэг болон дэлхийн бүх хэлний тэмдэгтийг компьютерт таниулах олон улсын кодчиллын стандарт.</li>
+            <li><b>Хэмжих нэгж:</b> <code>1 Byte = 8 bit</code>, <code>1 KB = 1024 B</code>, <code>1 MB = 1024 KB</code>, <code>1 GB = 1024 MB</code>, <code>1 TB = 1024 GB</code>.</li>
           </ul>
-          <h3>2. Компьютерын загварчлал <span class="en-term">(Computer Modelling)</span></h3>
-          <p>Бодит амьдрал дээр туршихад өндөр зардалтай эсвэл эрсдэлтэй үйл явцыг (санхүүгийн тооцоо, цаг агаар, нислэгийн симулятор) математик томьёогоор компьютерт дуурайлган туршихыг загварчлал гэнэ.</p>
         `,
         simId: "sim_1_1",
-        bloom1: "Мэдээллийн аюулгүй байдлын CIA гурвалын 3 үндсэн зарчмыг нэрлэж, тус бүрийн утгыг тайлбарлана уу.",
+        bloom1: "Мэдээллийн загварчлал гэж юу вэ? Компьютерын загварчлал ашигладаг 3 салбарыг нэрлэнэ үү.",
         bloom2: "Банкны хадгаламжийн нийлмэл хүүгийн загвар ашиглан 3,000,000₮-ийг жилийн 14%-ийн хүүтэй 4 жил хадгалахад хэд болохыг тооцоолно уу.",
-        bloom3: "Сургуулийн цахим орчинд сурагчдын хувийн мэдээллийг хамгаалах 5 заалттай аюулгүй байдлын дүрэм боловсруулна уу.",
+        bloom3: "Сургуулийн цайны газрын 1 долоо хоногийн орлого, зардлыг тооцоолох математик загварын томьёо зохионо уу.",
         quiz: [
-          { q: "Мэдээллийг зөвшөөрөлгүй этгээд уншихаас хамгаалах зарчим аль нь вэ?", opts: ["Нууцлал (Confidentiality)", "Бэлэн байдал (Availability)", "Загварчлал (Modelling)"], ans: 0 },
-          { q: "DDoS халдлагаар вэб сайт ажиллахгүй болох нь аль зарчмыг зөрчих вэ?", opts: ["Нууцлал", "Бүрэн бүтэн байдал", "Бэлэн байдал (Availability)"], ans: 2 }
+          { q: "Бодит үйл явцыг компьютер дээр математик томьёогоор дуурайлган туршихыг юу гэдэг вэ?", opts: ["Загварчлал (Modelling)", "Архивлах", "Форматлах"], ans: 0 },
+          { q: "Монгол кирилл үсгийг алдаагүй хадгалдаг олон улсын кодчиллын стандарт аль нь вэ?", opts: ["Unicode (UTF-8)", "Morse", "Hex"], ans: 0 }
         ]
       },
       {
-        id: "t_1_2",
-        chapter: "Бүлэг 1: Мэдээлэл ба Компьютер",
-        code: "1.2",
-        title: "Компьютерын сүлжээ ба Харилцаа холбоо",
-        enTitle: "(Computer Networks & Communication)",
-        igcse: "IGCSE ICT: Section 4",
+        id: "t_2_1",
+        chapter: "Бүлэг 2: Компьютер",
+        code: "2.1",
+        title: "Компьютерын бүтэц, Үйлдлийн систем ба Файлын удирдлага",
+        enTitle: "(Computer Architecture & Operating Systems)",
+        igcse: "IGCSE ICT: Section 1 & 2",
         theory: `
-          <h3>1. Сүлжээний төрлүүд <span class="en-term">(LAN, WAN, WLAN)</span></h3>
-          <ul>
-            <li><b>LAN <span class="en-term">(Local Area Network)</span>:</b> Нэг барилга, сургууль, оффисын хүрээн дэх дотоод сүлжээ.</li>
-            <li><b>WAN <span class="en-term">(Wide Area Network)</span>:</b> Хот, улс, дэлхий даяарх өргөн бүсийн сүлжээ (Интернэт бол хамгийн том WAN).</li>
-          </ul>
-          <h3>2. Сүлжээний төхөөрөмжүүд ба IP хаяг</h3>
-          <p><b>Router (Чиглүүлэгч):</b> Сүлжээ хооронд өгөгдлийн багцыг чиглүүлж, интернэтэд холбоно. <b>Switch:</b> Дотоод сүлжээний компьютеруудад өгөгдлийг зөвхөн очих ёстой хаягаар нь дамжуулна.</p>
+          <h3>1. Компьютерын үндсэн бүрэлдэхүүн хэсгүүд <span class="en-term">(Hardware)</span></h3>
+          <table>
+            <thead><tr><th>Бүрэлдэхүүн</th><th>Үүрэг зориулалт</th></tr></thead>
+            <tbody>
+              <tr><td><b>CPU (Төв процессор)</b></td><td>Арифметик-логик үйлдэл болон удирдлагыг гүйцэтгэх компьютерын үндсэн тархи (Хурд: GHz).</td></tr>
+              <tr><td><b>RAM (Шуурхай санах ой)</b></td><td>Ажиллаж буй программ, өгөгдлийг түр хадгална. Цахилгаан тасрахад арилна (Volatile).</td></tr>
+              <tr><td><b>ROM (Тогтмол санах ой)</b></td><td>Компьютер асах үеийн анхны зааврыг (BIOS/UEFI) байнга хадгална (Non-volatile).</td></tr>
+              <tr><td><b>SSD / HDD</b></td><td>Файл, үйлдлийн систем, программыг удаан хугацаанд хадгалах төхөөрөмж.</td></tr>
+            </tbody>
+          </table>
+          <h3>2. Үйлдлийн систем <span class="en-term">(Operating System - OS)</span></h3>
+          <p>Техник хангамж болон хэрэглэгчийн хооронд гүүр болж, санах ой, файл, оролт-гаралтын төхөөрөмжүүдийг удирддаг суурь программ (Windows, Linux, macOS, Android, iOS).</p>
         `,
-        simId: "sim_1_2",
-        bloom1: "LAN болон WAN сүлжээний ялгааг тайлбарлаж, тус бүрд 1 жишээ бичнэ үү.",
-        bloom2: "Дотоод сүлжээнд хавтас хуваалцах үед Read болон Change эрхүүдийн ялгаа, эрсдэлийг харьцуулан шинжилнэ үү.",
-        bloom3: "Ангийн компьютерын лабораторийн 15 компьютерыг интернэттэй холбох сүлжээний бүдүүвч зурж тайлбарлана уу.",
+        simId: "sim_2_1",
+        bloom1: "RAM болон ROM санах ойн 2 үндсэн ялгааг тайлбарлана уу.",
+        bloom2: "Шинэ компьютер худалдан авахдаа CPU, RAM, SSD үзүүлэлтүүдийг ямар зорилгоор харьцуулж сонгох вэ?",
+        bloom3: "График дизайн болон видео монтаж хийхэд тохиромжтой компьютерын техникийн үзүүлэлтийн жагсаалт гаргана уу.",
         quiz: [
-          { q: "Сургуулийн нэг барилга доторх дотоод сүлжээг юу гэж нэрлэдэг вэ?", opts: ["WAN", "LAN", "Bluetooth"], ans: 1 },
-          { q: "Компьютерын IP хаягийг шалгах Windows CMD команд аль нь вэ?", opts: ["ipconfig", "format", "dir"], ans: 0 }
+          { q: "Компьютер унтрахад доторх мэдээлэл нь арилдаг түр санах ой аль нь вэ?", opts: ["ROM", "RAM", "SSD"], ans: 1 },
+          { q: "Компьютер асаахад техник хангамжийг шалгаж үйлдлийн системийг ачаалдаг BIOS хаана хадгалагддаг вэ?", opts: ["ROM", "RAM", "USB Flash"], ans: 0 }
         ]
       },
       {
-        id: "t_1_3",
-        chapter: "Бүлэг 1: Мэдээлэл ба Компьютер",
-        code: "1.3",
-        title: "Алгоритм ба Блок схем",
-        enTitle: "(Algorithms & Flowcharts)",
+        id: "t_3_1",
+        chapter: "Бүлэг 3: Программчлалын үндэс",
+        code: "3.1",
+        title: "Алгоритм, Блок схем ба Программчлалын бүтэц",
+        enTitle: "(Algorithms, Flowcharts & Programming)",
         igcse: "IGCSE CS / ICT Logic",
         theory: `
           <h3>1. Блок схемийн үндсэн дүрсүүд <span class="en-term">(Flowchart Symbols)</span></h3>
@@ -388,13 +457,19 @@
             <thead><tr><th>Дүрс</th><th>Нэр</th><th>Үүрэг</th></tr></thead>
             <tbody>
               <tr><td>Зууван (Oval)</td><td>Terminator</td><td>Алгоритмын ЭХЛЭЛ ба ТӨГСГӨЛ</td></tr>
-              <tr><td>Параллелограмм</td><td>Input / Output</td><td>Өгөгдөл оруулах ба үр дүн хэвлэх</td></tr>
-              <tr><td>Тэгш өнцөгт</td><td>Process</td><td>Тооцоолол, утга олгох үйлдэл</td></tr>
-              <tr><td>Ромбо (Diamond)</td><td>Decision</td><td>Нөхцөл шалгах (Тийм / Үгүй)</td></tr>
+              <tr><td>Параллелограмм</td><td>Input / Output</td><td>Өгөгдөл оруулах (Input) ба үр дүн хэвлэх (Output)</td></tr>
+              <tr><td>Тэгш өнцөгт</td><td>Process</td><td>Тооцоолол, утга олгох үйлдэл (<code>Sum = A + B</code>)</td></tr>
+              <tr><td>Ромбо (Diamond)</td><td>Decision</td><td>Нөхцөл шалгах (Тийм / Үгүй — <code>Yes / No</code>)</td></tr>
             </tbody>
           </table>
-          <h3>2. Алгоритмын бүтэц</h3>
-          <p>Алгоритм нь <b>Шугаман</b> (дараалсан), <b>Салаалсан</b> (нөхцөл шалгах <code>IF...ELSE</code>), <b>Давталттай</b> (<code>FOR / WHILE</code>) гэсэн 3 үндсэн бүтэцтэй.</p>
+          <h3>2. Алгоритмын 3 үндсэн бүтэц <span class="en-term">(Control Structures)</span></h3>
+          <ul>
+            <li><b>Шугаман <span class="en-term">(Sequence)</span>:</b> Алхмууд дээрээс доош дарааллаар нэг удаа биелнэ.</li>
+            <li><b>Салаалсан <span class="en-term">(Selection)</span>:</b> Нөхцөл үнэн эсвэл худал байхаас хамаарч өөр зам сонгоно (<code>IF...ELSE</code>).</li>
+            <li><b>Давталттай <span class="en-term">(Iteration/Loop)</span>:</b> Тодорхой нөхцөл биелтэл үйлдлийг олон дахин давтана (<code>FOR</code>, <code>WHILE</code>).</li>
+          </ul>
+          <h3>3. Мөрдөх хүснэгт <span class="en-term">(Trace Table)</span></h3>
+          <p>Алгоритм алдаагүй ажиллаж байгаа эсэхийг шалгахын тулд хувьсагч бүрийн утга алхам тутамд хэрхэн өөрчлөгдөж буйг хүснэгтээр бичиж шалгах аргыг <b>Trace Table</b> гэнэ.</p>
         `,
         simId: "sim_1_3",
         bloom1: "Блок схемийн зууван, тэгш өнцөгт, ромбо дүрсүүдийн үүргийг бичнэ үү.",
@@ -406,96 +481,136 @@
         ]
       },
       {
-        id: "t_2_1",
-        chapter: "Бүлэг 2: Боловсруулах технологи",
-        code: "2.1",
-        title: "Баримт бичиг боловсруулах ахисан түвшин",
-        enTitle: "(Advanced Document Production)",
-        igcse: "IGCSE ICT: Section 17",
+        id: "t_4_1",
+        chapter: "Бүлэг 4: Мэдээлэл боловсруулах технологи",
+        code: "4.1",
+        title: "Баримт бичиг, График ба Хүснэгтэн мэдээлэл боловсруулах",
+        enTitle: "(Document, Graphics & Spreadsheet Processing)",
+        igcse: "IGCSE ICT: Section 12, 17, 20",
         theory: `
-          <h3>1. Загвар (Styles) ба Автомат гарчиг <span class="en-term">(Table of Contents)</span></h3>
-          <p>Олон хуудастай тайлан, ном бэлтгэхдээ бүлгийн гарчгуудад <b>Heading 1</b>, дэд гарчгуудад <b>Heading 2</b> загвар оноосноор <code>References → Table of Contents</code> цэсээр автомат гарчиг үүсгэх боломжтой болдог.</p>
-          <h3>2. Хуудасны толгой ба хөл <span class="en-term">(Header & Footer)</span></h3>
-          <p>Баримтын бүх хуудсанд давтагдах гарчиг, огноо, хуудасны дугаарыг Header болон Footer хэсэгт оруулна.</p>
-        `,
-        simId: "sim_2_1",
-        bloom1: "Автомат гарчиг (Table of Contents) үүсгэхийн тулд гарчгуудад ямар тохиргоо хийх шаардлагатай вэ?",
-        bloom2: "Header болон Footer хэсэгт ямар мэдээллүүдийг оруулбал баримт бичиг уншихад ойлгомжтой болох вэ?",
-        bloom3: "3 бүлэгтэй судалгааны тайлангийн загвар бүтцийг MS Word/Google Docs дээр бэлтгэж холбоосыг илгээнэ үү.",
-        quiz: [
-          { q: "MS Word дээр автомат гарчиг оруулахын тулд гарчгуудад ямар загвар өгдөг вэ?", opts: ["Normal", "Heading 1, Heading 2", "Footer"], ans: 1 }
-        ]
-      },
-      {
-        id: "t_2_2",
-        chapter: "Бүлэг 2: Боловсруулах технологи",
-        code: "2.2",
-        title: "График мэдээлэл боловсруулах",
-        enTitle: "(Graphics & Image Representation)",
-        igcse: "IGCSE ICT: Section 11",
-        theory: `
-          <h3>1. Растер ба Вектор график <span class="en-term">(Bitmap vs Vector)</span></h3>
+          <h3>1. Баримт бичиг боловсруулах ахисан түвшин <span class="en-term">(Word Processing)</span></h3>
           <ul>
-            <li><b>Растер (Bitmap):</b> Жижиг цэгүүд буюу <b>пикселээс (Pixel)</b> тогтоно (JPG, PNG). Томруулахад бүрсийнэ.</li>
-            <li><b>Вектор (Vector):</b> Математик муруй, шулуунаар дүрслэгдэнэ (SVG, AI). Хэчнээн томруулсан ч чанар алдахгүй.</li>
+            <li><b>Styles & Table of Contents:</b> Гарчгуудад <code>Heading 1, Heading 2</code> загвар өгч автомат гарчиг үүсгэнэ.</li>
+            <li><b>Mail Merge:</b> Нэг загвар баримтыг Excel жагсаалттай холбож олон хүнд автоматаар урилга, гэрчилгээ бэлтгэнэ.</li>
           </ul>
-          <h3>2. Зургийн файлын хэмжээ</h3>
-          <p><code>Хэмжээ (Byte) = (Өргөн × Өндөр × Өнгөний гүн) / 8</code></p>
-        `,
-        simId: "sim_2_2",
-        bloom1: "Растер (Bitmap) болон Вектор (Vector) графикийн гол ялгааг тайлбарлана уу.",
-        bloom2: "2000 × 1000 пиксел хэмжээтэй, 24-bit өнгөний гүнтэй шахагдаагүй зургийн хэмжээ хэдэн Мегабайт (MB) болохыг бодно уу.",
-        bloom3: "Сургуулийн арга хэмжээний зарлалын зурагт хуудас (Poster) бүтээж линкээ хавсаргана уу.",
-        quiz: [
-          { q: "Хэчнээн томруулсан ч чанар нь алдагддаггүй график аль нь вэ?", opts: ["Растер (Bitmap)", "Вектор (Vector)", "JPEG"], ans: 1 }
-        ]
-      },
-      {
-        id: "t_2_3",
-        chapter: "Бүлэг 2: Боловсруулах технологи",
-        code: "2.3",
-        title: "Хүснэгтэн мэдээлэл ба Өгөгдлийн шинжилгээ",
-        enTitle: "(Data Analysis & Spreadsheets)",
-        igcse: "IGCSE ICT: Section 20",
-        theory: `
-          <h3>1. Логик ба Нөхцөлт функцүүд</h3>
-          <ul>
-            <li><code>=IF(B2>=60, "Тэнцсэн", "Унасан")</code> — Нөхцөл биелбэл эхний утгыг, биелэхгүй бол хоёр дахь утгыг буцаана.</li>
-            <li><code>=COUNTIFS(B2:B10, ">=80")</code> — Олон нөхцөл хангасан нүдний тоог тоолно.</li>
-            <li><code>=VLOOKUP(...)</code> — Хүснэгтээс түлхүүр утгаар мэдээлэл хайж олно.</li>
-          </ul>
+          <h3>2. Растер ба Вектор график <span class="en-term">(Raster vs Vector)</span></h3>
+          <p><b>Растер (.JPG, .PNG):</b> Пикселээс тогтоно, хэт томруулахад бүрсийнэ. <b>Вектор (.SVG, .AI):</b> Математик муруйгаас тогтоно, томруулахад чанар алдагдахгүй (лого зурахад тохиромжтой).</p>
+          <h3>3. Хүснэгтэн мэдээлэл ба Шинжилгээ <span class="en-term">(Spreadsheets)</span></h3>
+          <table>
+            <thead><tr><th>Функц</th><th>Бичиглэл</th><th>Гүйцэтгэх үүрэг</th></tr></thead>
+            <tbody>
+              <tr><td><code>=IF()</code></td><td><code>=IF(B2>=60, "Тэнцсэн", "Унасан")</code></td><td>Нөхцөл шалгаж харгалзах утгыг буцаана.</td></tr>
+              <tr><td><code>=COUNTIFS()</code></td><td><code>=COUNTIFS(A2:A20, "9А", B2:B20, ">=80")</code></td><td>Олон нөхцөлийг зэрэг хангасан нүдийг тоолно.</td></tr>
+              <tr><td><code>$A$1</code></td><td>Үнэмлэхүй хаяг (Absolute Reference)</td><td>Томьёог хуулахад нүдний хаягийг түгжинэ (F4).</td></tr>
+            </tbody>
+          </table>
         `,
         simId: "sim_2_3",
-        bloom1: "=IF() болон =COUNTIFS() функцүүдийн үүргийг жишээгээр тайлбарлана уу.",
-        bloom2: "B2:B20 мужид сурагчдын дүн байгаа бол 80-аас дээш оноо авсан сурагчдын тоог олох томьёог бичнэ үү.",
-        bloom3: "Ангийн 10 сурагчийн 3 хичээлийн дүнг тооцоолж, IF функцээр үнэлгээ гаргах Google Sheets хүснэгт хийнэ үү.",
+        bloom1: "Растер ба Вектор графикийн ялгаа болон үнэмлэхүй хаяг ($A$1)-ийн үүргийг тайлбарлана уу.",
+        bloom2: "1920 × 1080 пиксел хэмжээтэй, 24-bit өнгөний гүнтэй зургийн хэмжээг Байт болон MB-аар тооцоолно уу.",
+        bloom3: "Ангийн сурагчдын дүнгийн хүснэгтийг IF, COUNTIFS функц ашиглан Excel/Google Sheets дээр бэлтгэж линкийг илгээнэ үү.",
         quiz: [
-          { q: "Нөхцөл шалгаж хоёр өөр утгын нэгийг буцаадаг Excel функц аль нь вэ?", opts: ["=SUM()", "=IF()", "=AVERAGE()"], ans: 1 }
+          { q: "Хэчнээн томруулсан ч чанар нь алдагддаггүй график аль нь вэ?", opts: ["Растер (Bitmap)", "Вектор (Vector)", "JPEG"], ans: 1 },
+          { q: "Excel дээр нүдний хаягийг түгжих тэмдэг аль нь вэ?", opts: ["#", "$", "@"], ans: 1 }
         ]
       },
       {
-        id: "t_2_4",
-        chapter: "Бүлэг 2: Боловсруулах технологи",
-        code: "2.4",
-        title: "Мэдээлэл хайх, баталгаажуулах ба Зохиогчийн эрх",
-        enTitle: "(Information Search & Copyright)",
-        igcse: "IGCSE ICT: Section 10",
+        id: "t_5_1",
+        chapter: "Бүлэг 5: Харилцаа холбоо, сүлжээ",
+        code: "5.1",
+        title: "Компьютерын сүлжээ, Төхөөрөмж ба Интернэт үйлчилгээ",
+        enTitle: "(Computer Networks & Internet Services)",
+        igcse: "IGCSE ICT: Section 4",
         theory: `
-          <h3>1. Нарийвчилсан хайлтын операторууд</h3>
+          <h3>1. Сүлжээний төрлүүд <span class="en-term">(LAN, WLAN, WAN)</span></h3>
           <ul>
-            <li><code>"яг энэ өгүүлбэр"</code> — Хашилт доторх үгсийг яг тэр дарааллаар хайна.</li>
-            <li><code>-үг</code> — Тухайн үг орсон илэрцийг хасна.</li>
-            <li><code>site:edu.mn</code> — Зөвхөн тодорхой домэйн дотроос хайна.</li>
+            <li><b>LAN <span class="en-term">(Local Area Network)</span>:</b> Нэг барилга, сургуулийн хүрээн дэх кабелиар холбогдсон дотоод сүлжээ.</li>
+            <li><b>WLAN <span class="en-term">(Wireless LAN)</span>:</b> Утасгүй Wi-Fi технологи ашигласан дотоод сүлжээ.</li>
+            <li><b>WAN <span class="en-term">(Wide Area Network)</span>:</b> Хот, улс, дэлхий даяарх өргөн бүсийн сүлжээ (Интернэт).</li>
           </ul>
-          <h3>2. Мэдээллийн найдвартай байдал ба Зохиогчийн эрх</h3>
-          <p>Интернэтээс авсан мэдээллийн зохиогч, огноо, эх сурвалжийг (<code>.gov.mn</code>, <code>.edu.mn</code>) заавал шалгаж эш татна.</p>
+          <h3>2. Сүлжээний үндсэн төхөөрөмжүүд</h3>
+          <table>
+            <thead><tr><th>Төхөөрөмж</th><th>Үүрэг зориулалт</th></tr></thead>
+            <tbody>
+              <tr><td><b>Router (Чиглүүлэгч)</b></td><td>Сүлжээ хооронд өгөгдлийн багцыг (Packet) чиглүүлж, интернэтэд холбоно.</td></tr>
+              <tr><td><b>Switch (Шилжүүлэгч)</b></td><td>Дотоод сүлжээний компьютеруудад өгөгдлийг MAC хаягаар нь дамжуулна.</td></tr>
+              <tr><td><b>Firewall (Галт хана)</b></td><td>Сүлжээнд орж, гарч буй өгөгдлийг шүүж зөвшөөрөлгүй хандалтыг хаана.</td></tr>
+            </tbody>
+          </table>
+          <h3>3. Сүлжээний командууд ба Хавтас хуваалцах</h3>
+          <p>Windows CMD дээр <code>ipconfig</code> командаар IP хаягийг, <code>ping</code> командаар сүлжээний холболтыг шалгана.</p>
+        `,
+        simId: "sim_1_2",
+        bloom1: "LAN, WLAN, WAN сүлжээнүүдийн ялгааг тайлбарлана уу.",
+        bloom2: "Дотоод сүлжээнд хавтас хуваалцах үед Read болон Change эрхүүдийн ялгаа, эрсдэлийг харьцуулан шинжилнэ үү.",
+        bloom3: "Сургуулийн компьютерын лабораторийн 15 компьютерыг интернэттэй холбох сүлжээний бүдүүвч зурж тайлбарлана уу.",
+        quiz: [
+          { q: "Сургуулийн нэг барилга доторх дотоод сүлжээг юу гэж нэрлэдэг вэ?", opts: ["WAN", "LAN", "Bluetooth"], ans: 1 },
+          { q: "Компьютерын IP хаягийг шалгах Windows CMD команд аль нь вэ?", opts: ["ipconfig", "format", "dir"], ans: 0 }
+        ]
+      },
+      {
+        id: "t_6_1",
+        chapter: "Бүлэг 6: Мэдээллийн систем",
+        code: "6.1",
+        title: "Мэдээллийн систем, Өгөгдлийн сан ба Хайлтын систем",
+        enTitle: "(Information Systems, Databases & Search)",
+        igcse: "IGCSE ICT: Section 18 & 10",
+        theory: `
+          <h3>1. Мэдээллийн систем ба Өгөгдлийн сан <span class="en-term">(Database)</span></h3>
+          <p>Өгөгдлийг цуглуулах, хадгалах, боловсруулах, түгээх цогц тогтолцоог <b>Мэдээллийн систем</b> гэнэ (жишээ нь: Сургуулийн ESIS систем, банкны систем, номын сангийн каталог).</p>
+          <ul>
+            <li><b>Хүснэгт (Table), Бичлэг (Record - мөр), Талбар (Field - багана):</b> Өгөгдлийн сангийн үндсэн бүтэц.</li>
+            <li><b>Анхдагч түлхүүр <span class="en-term">(Primary Key)</span>:</b> Бичлэг бүрийг давтагдахгүйгээр ялган таних талбар (жишээ нь: Регистрийн дугаар, Сурагчийн ID).</li>
+          </ul>
+          <h3>2. Хайлтын системийн дэвшилтэт операторууд <span class="en-term">(Search Operators)</span></h3>
+          <ul>
+            <li><b><code>" "</code> (Яг таарах хайлт):</b> <code>"Мэдээллийн систем"</code> — яг энэ дарааллаар орсон хуудсуудыг олно.</li>
+            <li><b><code>-</code> (Үг хасах):</b> <code>Чингис хаан -кино</code> — "кино" гэдэг үг орсон илэрцүүдийг хасна.</li>
+            <li><b><code>site:</code> / <code>filetype:</code>:</b> <code>site:edu.mn</code> эсвэл <code>filetype:pdf</code> хэлбэрээр нарийвчлан хайна.</li>
+          </ul>
         `,
         simId: "sim_2_4",
-        bloom1: "Хайлтын системд хашилт (\" \") болон хасах (-) тэмдэг ямар үүрэгтэй ашиглагддаг вэ?",
-        bloom2: "Цахим орчноос авсан мэдээллийг хуурамч эсэхийг шалгах 3 шалгуурыг бичнэ үү.",
-        bloom3: "Өөрийн сонирхдог сэдвээр 3 баталгаатай эх сурвалжаас мэдээлэл цуглуулж эшлэлтэй товч танилцуулга бэлтгэнэ үү.",
+        bloom1: "Өгөгдлийн сангийн Бичлэг (Record), Талбар (Field), Анхдагч түлхүүр (Primary Key) гэж юу вэ?",
+        bloom2: "Google хайлтад \" \" (хашилт), - (хасах), filetype: операторуудыг ашиглан хайлтын нарийвчлалыг хэрхэн сайжруулах вэ?",
+        bloom3: "Сургуулийн номын сангийн ном бүртгэх өгөгдлийн сангийн хүснэгтийн 5 талбар (Field) зохиож, аль нь Primary Key болохыг тодорхойлно уу.",
         quiz: [
-          { q: "Хайлтын илэрцээс тодорхой үгийг хасахын тулд ямар тэмдэг ашигладаг вэ?", opts: ["+", "-", "@"], ans: 1 }
+          { q: "Өгөгдлийн санд бичлэг бүрийг давтагдахгүйгээр ялган таних талбарыг юу гэдэг вэ?", opts: ["Primary Key (Анхдагч түлхүүр)", "Footer", "Password"], ans: 0 },
+          { q: "Google хайлтад зөвхөн PDF файл хайхдаа аль операторыг ашиглах вэ?", opts: ["filetype:pdf", "site:pdf", "doc:pdf"], ans: 0 }
+        ]
+      },
+      {
+        id: "t_7_1",
+        chapter: "Бүлэг 7: Мэдээллийн технологийн хэрэглээ ба аюулгүй байдал",
+        code: "7.1",
+        title: "Мэдээллийн аюулгүй байдал, Зохиогчийн эрх ба Цахим ёс зүй",
+        enTitle: "(Information Security, Copyright & Digital Ethics)",
+        igcse: "IGCSE ICT: Section 8",
+        theory: `
+          <h3>1. Мэдээллийн аюулгүй байдлын CIA гурвал</h3>
+          <ul>
+            <li><b>Нууцлал <span class="en-term">(Confidentiality)</span>:</b> Зөвхөн зөвшөөрөгдсөн хэрэглэгч мэдээлэлд хандах (хүчтэй нууц үг, 2FA, шифрлэлт).</li>
+            <li><b>Бүрэн бүтэн байдал <span class="en-term">(Integrity)</span>:</b> Мэдээлэл зөвшөөрөлгүй өөрчлөгдөөгүй, үнэн зөв хадгалагдах.</li>
+            <li><b>Бэлэн байдал <span class="en-term">(Availability)</span>:</b> Шаардлагатай үед систем тасалдалгүй ажиллах (Backup, DDoS хамгаалалт).</li>
+          </ul>
+          <h3>2. Цахим халдлага ба Хамгаалалт</h3>
+          <table>
+            <thead><tr><th>Халдлагын төрөл</th><th>Тайлбар</th><th>Хамгаалах арга</th></tr></thead>
+            <tbody>
+              <tr><td><b>Phishing</b></td><td>Хуурамч имэйл, холбоосоор нууц үг, картын мэдээлэл хулгайлах</td><td>Домэйн хаяг шалгах, сэжигтэй линк дарахгүй байх</td></tr>
+              <tr><td><b>Malware / Ransomware</b></td><td>Хортой программ суулгаж файлыг түгжих эсвэл гэмтээх</td><td>Antivirus ашиглах, тогтмол нөөц (Backup) авах</td></tr>
+            </tbody>
+          </table>
+          <h3>3. Оюуны өмч, Зохиогчийн эрх ба Цахим ёс зүй <span class="en-term">(Copyright & Ethics)</span></h3>
+          <p>Бусдын бүтээл, зураг, кодыг зөвшөөрөлгүй хуулбарлаж өөрийн нэрээр ашиглахыг <b>Оюуны хулгай (Plagiarism)</b> гэнэ. Ашигласан тохиолдолд заавал эх сурвалжийг дурдах эсвэл <b>Creative Commons (CC)</b> лицензтэй нээлттэй бүтээл ашиглана.</p>
+        `,
+        simId: "sim_2_2",
+        bloom1: "Мэдээллийн аюулгүй байдлын CIA гурвал болон Phishing халдлагын тухай тайлбарлана уу.",
+        bloom2: "Оюуны хулгай (Plagiarism) болон Creative Commons (CC) лицензийн ялгааг жишээгээр харьцуулна уу.",
+        bloom3: "Өсвөр насны сурагчдад зориулсан цахим аюулгүй байдал, ёс зүйн 5 алтан дүрэм боловсруулна уу.",
+        quiz: [
+          { q: "Мэдээллийг зөвшөөрөлгүй этгээд уншихаас хамгаалах зарчим аль нь вэ?", opts: ["Нууцлал (Confidentiality)", "Бэлэн байдал (Availability)", "Загварчлал"], ans: 0 },
+          { q: "Бусдын бүтээлийг эх сурвалж дурдалгүй өөрийн нэрээр ашиглахыг юу гэдэг вэ?", opts: ["Оюуны хулгай (Plagiarism)", "Backup", "Encryption"], ans: 0 }
         ]
       }
     ];
@@ -514,19 +629,19 @@
     ];
 
     const defaultBell9Questions = [
-      { q: "1. Мэдээллийн аюулгүй байдлын CIA гурвалын 'I' үсэг юуг илэрхийлдэг вэ?", opts: ["Internet", "Integrity (Бүрэн бүтэн байдал)", "Input", "Interface"], ans: 1 },
-      { q: "2. Дотоод сүлжээний компьютерын IP хаягийг харах CMD команд аль нь вэ?", opts: ["ipconfig", "ping", "tracert", "dir"], ans: 0 },
-      { q: "3. Блок схемд өгөгдөл оруулах болон гаргах үйлдлийг ямар дүрсээр зурдаг вэ?", opts: ["Ромбо", "Параллелограмм", "Зууван", "Тэгш өнцөгт"], ans: 1 },
-      { q: "4. Вектор графикийн файлын өргөтгөл аль нь вэ?", opts: ["JPG", "PNG", "SVG", "BMP"], ans: 2 },
-      { q: "5. Excel дээр нөхцөл шалгах логик функц аль нь вэ?", opts: ["=IF()", "=SUM()", "=MAX()", "=TODAY()"], ans: 0 }
+      { q: "1. Мэдээллийн аюулгүй байдлын CIA гурвалд аль нь ордог вэ?", opts: ["Нууцлал, Бүрэн бүтэн байдал, Бэлэн байдал", "Хурд, Багтаамж, Үнэ", "Оролт, Гаралт, Санах ой", "Wi-Fi, Bluetooth, LAN"], ans: 0 },
+      { q: "2. Нэг сургууль, байгууллагын дотоод сүлжээг юу гэж нэрлэдэг вэ?", opts: ["WAN", "LAN", "MAN", "GPS"], ans: 1 },
+      { q: "3. Блок схемд нөхцөл шалгах (Тийм/Үгүй) үйлдлийг ямар дүрсээр зурдаг вэ?", opts: ["Зууван", "Тэгш өнцөгт", "Ромбо (Diamond)", "Гурвалжин"], ans: 2 },
+      { q: "4. Томруулахад чанар нь алдагддаггүй график аль нь вэ?", opts: ["Растер (Bitmap)", "Вектор (Vector)", "JPG", "BMP"], ans: 1 },
+      { q: "5. Excel дээр нүдний хаягийг түгжихийн тулд ямар тэмдэг ашигладаг вэ?", opts: ["#", "@", "$", "&"], ans: 2 }
     ];
 
     let classesList = [...defaultClasses];
     try {
-      const savedClasses = localStorage.getItem('mt9_classes_list');
-      if (savedClasses) {
-        const parsed = JSON.parse(savedClasses);
-        if (Array.isArray(parsed) && parsed.length > 0) classesList = parsed;
+      const savedCls = localStorage.getItem('mt9_classes_list');
+      if (savedCls) {
+        const parsedCls = JSON.parse(savedCls);
+        if (Array.isArray(parsedCls) && parsedCls.length > 0) classesList = parsedCls;
       }
     } catch (e) {}
 
@@ -535,7 +650,11 @@
       const customCurr = localStorage.getItem('mt9_curriculum_data');
       if (customCurr) {
         const parsed = JSON.parse(customCurr);
-        if (Array.isArray(parsed) && parsed.length > 0) topics = parsed;
+        if (Array.isArray(parsed) && parsed.length >= defaultTopics.length) {
+          topics = parsed;
+        } else {
+          localStorage.removeItem('mt9_curriculum_data');
+        }
       }
     } catch (e) {}
 
@@ -550,13 +669,17 @@
 
     let bell9Questions = JSON.parse(JSON.stringify(defaultBell9Questions));
     let bell9Live = { active: false, qIndex: 0, title: "9-р ангийн Алтан Хонх Тэмцээн" };
+    let textbookUrl = localStorage.getItem('mt9_textbook_url') || "https://econtent.edu.mn/book/9rAngi";
     let allSubmissionsCloud = [];
     let grade9Directory = [];
+    let grade9SyncError = "";
+    let activeStudentCollectionName = localStorage.getItem('mt9_student_col_name') || "grade9_students";
 
     let state = {
       name: "",
       className: classesList[0] || "9А",
       pin: "",
+      isLoggedIn: false,
       completed: {},
       bloom1: {},
       bloom2: {},
@@ -593,27 +716,158 @@
       updateProgressUI();
     }
 
+    function updateLoggedStudentUI9() {
+      const badge = document.getElementById('loggedStudentBadge');
+      const label = document.getElementById('loggedStudentLabel');
+      if (!badge || !label) return;
+      if (state.isLoggedIn && state.name && state.pin) {
+        label.textContent = `✓ Нэвтэрсэн: ${state.name} (${state.className})`;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+    }
+
     function saveProfile() {
-      state.name = document.getElementById('stName').value;
       state.className = document.getElementById('stClass').value;
+      state.name = document.getElementById('stName').value;
       state.pin = document.getElementById('stPin').value;
+      updateLoggedStudentUI9();
+      saveState();
+      restoreStudentCloudProgress();
+      checkStudentTeacherFeedback();
+    }
+
+    function logoutStudent9() {
+      state.name = "";
+      state.pin = "";
+      state.isLoggedIn = false;
+      lastRestoredKey = "";
+      document.getElementById('stName').value = "";
+      document.getElementById('stPin').value = "";
+      updateLoggedStudentUI9();
       saveState();
       checkStudentTeacherFeedback();
+      showToast("Сурагчийн бүртгэлээс гарлаа.", "👋");
+    }
+
+    function loginStudent9() {
+      const name = (document.getElementById('stName').value || "").trim();
+      const pin = (document.getElementById('stPin').value || "").trim();
+      const selectedCls = document.getElementById('stClass').value;
+
+      if (!pin && !name) {
+        showToast("Өөрийн <b>Овог, нэр</b> болон <b>Нууц код (PIN)</b>-ийг оруулна уу!", "🔑");
+        document.getElementById('stName').focus();
+        return;
+      }
+
+      if (grade9Directory.length > 0 && pin) {
+        let matches = grade9Directory.filter(u => String(u.password || u.pin || "").trim() === pin);
+        if (matches.length > 1 && selectedCls) {
+          const byCls = matches.filter(u => normalizeClass9(u.className) === normalizeClass9(selectedCls));
+          if (byCls.length > 0) matches = byCls;
+        }
+        const found = matches[0];
+        if (found) {
+          const fClass = found.className || selectedCls;
+          const fName = found.name || found.studentName || name;
+          if (fClass) {
+            if (!classesList.includes(fClass)) {
+              classesList.push(fClass);
+              renderClassDropdown();
+            }
+            document.getElementById('stClass').value = fClass;
+            state.className = fClass;
+          }
+          if (fName) {
+            document.getElementById('stName').value = fName;
+            state.name = fName;
+          }
+        } else if (!name) {
+          showToast("Оруулсан нууц код бүртгэлд олдсонгүй. Нэр болон кодоо шалгана уу!", "❌");
+          return;
+        }
+      }
+
+      if (!(document.getElementById('stName').value || "").trim()) {
+        showToast("Сурагчийн <b>овог, нэрээ</b> бичнэ үү!", "⚠️");
+        document.getElementById('stName').focus();
+        return;
+      }
+      if (!pin) {
+        showToast("Багшаас өгсөн <b>Нууц код (PIN)</b>-оо оруулна уу!", "🔑");
+        document.getElementById('stPin').focus();
+        return;
+      }
+
+      state.name = document.getElementById('stName').value.trim();
+      state.className = document.getElementById('stClass').value;
+      state.pin = pin;
+      state.isLoggedIn = true;
+      updateLoggedStudentUI9();
+      saveState();
+      restoreStudentCloudProgress();
+      checkStudentTeacherFeedback();
+      showToast(`Амжилттай нэвтэрлээ! Тавтай морил, <b>${state.name} (${state.className})</b>.`, "✅");
+    }
+
+    let lastRestoredKey = "";
+    function restoreStudentCloudProgress() {
+      const name = (state.name || "").trim();
+      const cls = state.className;
+      const pin = (state.pin || "").trim();
+      if (!name || !pin) return;
+
+      const found = allSubmissionsCloud.find(s =>
+        s.studentName === name &&
+        normalizeClass9(s.className) === normalizeClass9(cls) &&
+        (!s.pin || s.pin === "0000" || String(s.pin).trim() === pin)
+      );
+
+      if (!found) return;
+      const restoreKey = `${cls}_${name}_${found.timestamp || ''}`;
+      if (lastRestoredKey === restoreKey) return;
+      lastRestoredKey = restoreKey;
+
+      if (found.completed && typeof found.completed === 'object') {
+        state.completed = { ...found.completed, ...state.completed };
+      }
+      if (found.bloom1 && typeof found.bloom1 === 'object') {
+        state.bloom1 = { ...found.bloom1, ...state.bloom1 };
+      }
+      if (found.bloom2 && typeof found.bloom2 === 'object') {
+        state.bloom2 = { ...found.bloom2, ...state.bloom2 };
+      }
+      if (found.bloom3 && typeof found.bloom3 === 'object') {
+        state.bloom3 = { ...found.bloom3, ...state.bloom3 };
+      }
+      if (found.fileLinks && typeof found.fileLinks === 'object') {
+        state.fileLinks = { ...found.fileLinks, ...state.fileLinks };
+      }
+      if (found.topicQuizzes && typeof found.topicQuizzes === 'object') {
+        state.topicQuizScores = { ...found.topicQuizzes, ...state.topicQuizScores };
+      }
+      if (found.examScore && !state.examScore) {
+        state.examScore = found.examScore;
+      }
+      if (typeof found.bellScore === 'number' && found.bellScore > (state.bellScore || 0)) {
+        state.bellScore = found.bellScore;
+      }
+
+      saveState();
+      if (currentView === 'topic') loadTopic(currentTopicIdx);
+      else if (currentView === 'exam') loadExam();
+      else if (currentView === 'bell') loadGoldenBell9();
     }
 
     function onPinLookup9() {
       saveProfile();
       const pin = (state.pin || "").trim();
-      const typedName = (state.name || "").trim();
       const typedClass = (state.className || "").trim();
       if (pin.length < 3) return;
 
-      // 1. Хэрэв олон сурагч ижил нууц кодтой бол (жнь: "1234"), нэр эсвэл ангиар нь ялгаж танина
       let matches = grade9Directory.filter(u => String(u.password || u.pin || "").trim() === pin);
-      if (matches.length > 1 && typedName) {
-        const byName = matches.filter(u => String(u.name || u.studentName || "").toLowerCase().includes(typedName.toLowerCase()));
-        if (byName.length > 0) matches = byName;
-      }
       if (matches.length > 1 && typedClass) {
         const byCls = matches.filter(u => normalizeClass9(u.className) === normalizeClass9(typedClass));
         if (byCls.length > 0) matches = byCls;
@@ -635,9 +889,12 @@
           document.getElementById('stName').value = fName;
           state.name = fName;
         }
+        state.isLoggedIn = true;
+        updateLoggedStudentUI9();
         saveState();
+        restoreStudentCloudProgress();
         checkStudentTeacherFeedback();
-        showToast(`grade9_students сангаас танигдлаа: <b>${fName} (${fClass})</b>`, "🔑");
+        showToast(`Тавтай морил, <b>${fName} (${fClass})</b>! Таны өмнөх ахиц болон даалгавар сэргээгдлээ.`, "🔑");
       }
     }
 
@@ -672,20 +929,25 @@
     function startRealtimeListeners9() {
       if (!db) return;
 
-      // 0. Таны Firebase дээрх бэлэн grade9_students хавтаснаас (className, name, password) шууд уншина
-      db.collection("grade9_students").onSnapshot((snap) => {
+      // 0. Таны Firebase дээрх сурагчдын хавтаснаас (grade9_students эсвэл сонгосон хавтас) шууд уншина
+      db.collection(activeStudentCollectionName).onSnapshot((snap) => {
+        grade9SyncError = "";
         grade9Directory = snap.docs.map(d => {
           const data = d.data();
           return {
             id: d.id,
-            className: data.className || "",
-            name: data.name || data.studentName || "",
-            studentName: data.name || data.studentName || "",
-            password: String(data.password || data.pin || ""),
-            pin: String(data.password || data.pin || "")
+            className: data.className || data.class || data.angi || "",
+            name: data.name || data.studentName || data.ner || data.fullName || "",
+            studentName: data.name || data.studentName || data.ner || data.fullName || "",
+            password: String(data.password || data.pin || data.code || ""),
+            pin: String(data.password || data.pin || data.code || "")
           };
         });
-        // Ангийн жагсаалтыг grade9_students доторх бодит ангиудаар (9A, 9B гэх мэт) баяжуулна
+        // Хэрэв grade9_students хоосон байвал өөр түгээмэл хавтасны нэрсийг (students, users) автоматаар шалгана
+        if (grade9Directory.length === 0 && activeStudentCollectionName === "grade9_students") {
+          autoDetectStudentCollection9();
+        }
+        // Ангийн жагсаалтыг бодит ангиудаар баяжуулна
         const foundClasses = [...new Set(grade9Directory.map(u => u.className).filter(Boolean))].sort();
         if (foundClasses.length > 0) {
           foundClasses.forEach(c => {
@@ -693,13 +955,24 @@
           });
           renderClassDropdown();
         }
+        if (state.pin && !state.name) {
+          onPinLookup9();
+        }
+        if (currentView === 'teacher') {
+          const cntEl = document.getElementById('teacherDirCount');
+          if (cntEl) cntEl.textContent = grade9Directory.length;
+          if (currentTeacherTab === 'directory') renderTeacherDirectoryTab9();
+        }
+      }, (e) => {
+        console.warn("grade9_students sync:", e);
+        grade9SyncError = e.message || "Унших эрх хаалттай байна (Firestore Rules)";
         if (currentView === 'teacher' && currentTeacherTab === 'directory') renderTeacherDirectoryTab9();
-      }, (e) => console.warn("grade9_students sync:", e));
+      });
 
       db.collection("mt9_curriculum").doc("main").onSnapshot((doc) => {
         if (doc.exists) {
           const data = doc.data();
-          if (Array.isArray(data.topics) && data.topics.length > 0) {
+          if (Array.isArray(data.topics) && data.topics.length >= defaultTopics.length) {
             topics = data.topics;
             localStorage.setItem('mt9_curriculum_data', JSON.stringify(topics));
           }
@@ -720,6 +993,10 @@
             if (currentView === 'bell') loadGoldenBell9();
             if (currentView === 'teacher' && currentTeacherTab === 'bell') renderTeacherBellTab();
           }
+          if (data.textbookUrl) {
+            textbookUrl = data.textbookUrl;
+            localStorage.setItem('mt9_textbook_url', textbookUrl);
+          }
           renderSidebar();
           updateProgressUI();
         }
@@ -728,6 +1005,7 @@
       db.collection("mt9_submissions").onSnapshot((snap) => {
         allSubmissionsCloud = snap.docs.map(d => d.data());
         teacherSubmissions = allSubmissionsCloud;
+        restoreStudentCloudProgress();
         checkStudentTeacherFeedback();
         if (currentView === 'bell') loadGoldenBell9();
         if (currentView === 'teacher' && currentTeacherTab === 'reports') renderTeacherReportsTab();
@@ -767,7 +1045,7 @@
         const doc = await db.collection("mt9_curriculum").doc("main").get();
         if (doc.exists) {
           const data = doc.data();
-          if (Array.isArray(data.topics) && data.topics.length > 0) {
+          if (Array.isArray(data.topics) && data.topics.length >= defaultTopics.length) {
             topics = data.topics;
             localStorage.setItem('mt9_curriculum_data', JSON.stringify(topics));
           }
@@ -1614,15 +1892,28 @@
     // =========================================================================
     function getValidatedStudent() {
       const name = document.getElementById('stName').value.trim();
+      const pin = document.getElementById('stPin').value.trim();
       if (!name) {
-        showToast("Дээд хэсэгт өөрийн <b>овог, нэрийг</b> заавал бичнэ үү!", "⚠️");
+        showToast("Дээд хэсэгт өөрийн <b>овог, нэрийг</b> бичиж нэвтэрнэ үү!", "⚠️");
         document.getElementById('stName').focus();
         return null;
       }
+      if (!pin) {
+        showToast("Дээд хэсэгт өөрийн <b>Нууц код (PIN)</b>-ийг оруулж <b>«🔑 Нэвтрэх»</b> дарна уу!", "🔑");
+        document.getElementById('stPin').focus();
+        return null;
+      }
+      if (!state.isLoggedIn) {
+        state.isLoggedIn = true;
+        state.name = name;
+        state.pin = pin;
+        updateLoggedStudentUI9();
+        saveState();
+      }
       return {
-        name,
+        name: name,
         cls: document.getElementById('stClass').value,
-        pin: document.getElementById('stPin').value.trim()
+        pin: pin
       };
     }
 
@@ -1639,6 +1930,7 @@
         pin: st.pin || "0000",
         progressPct: pct,
         completedCount: `${doneCount}/${topics.length}`,
+        completed: state.completed,
         examScore: state.examScore || "Өгөөгүй",
         bellScore: state.bellScore || 0,
         visits: state.myVisits || 1,
@@ -1686,9 +1978,31 @@
     }
 
     function copySiteLink() {
-      const url = "https://narankhuubdl.github.io/ict9/";
+      const url = "https://narankhuubdl.github.io/mt9/";
       copyTextFallback(url);
       showToast(`9-р ангийн сайтын линк хуулагдлаа: <b>${url}</b> — Сурагчдын групп рүү илгээгээрэй!`, "🔗");
+    }
+
+    function openStudentGuideModal() {
+      document.getElementById('studentGuideModal').classList.remove('hidden');
+      document.getElementById('studentGuideModal').classList.add('flex');
+    }
+
+    function openTextbookModal() {
+      const btn = document.getElementById('customBookLinkBtn');
+      const sub = document.getElementById('bookUrlSubtitle');
+      if (btn) btn.href = textbookUrl || "https://econtent.edu.mn/book/9rAngi";
+      if (sub) sub.textContent = textbookUrl || "econtent.edu.mn";
+      document.getElementById('textbookModal').classList.remove('hidden');
+      document.getElementById('textbookModal').classList.add('flex');
+    }
+
+    function closeModalById(id) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+      }
     }
 
     function copyForClassroom() {
@@ -1800,7 +2114,7 @@
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 pb-4 mb-5">
             <div>
               <h2 class="text-xl sm:text-2xl font-extrabold text-blue-900">👩‍🏫 Багшийн Удирдлагын Самбар</h2>
-              <p class="text-xs text-slate-500 mt-0.5">Нийт хандалт: <b>${totalSiteVisits}</b> &nbsp;|&nbsp; Илгээсэн сурагч: <b>${teacherSubmissions.length}</b> &nbsp;|&nbsp; Бүртгэлтэй сурагч: <b>${grade9Directory.length}</b></p>
+              <p class="text-xs text-slate-500 mt-0.5">Нийт хандалт: <b>${totalSiteVisits}</b> &nbsp;|&nbsp; Илгээсэн сурагч: <b>${teacherSubmissions.length}</b> &nbsp;|&nbsp; Бүртгэлтэй сурагч: <b id="teacherDirCount">${grade9Directory.length}</b></p>
             </div>
             <button onclick="loadTopic(0)" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 hover:bg-slate-50 text-xs font-semibold">
               ← Сурагчийн харагдац руу буцах
@@ -1827,6 +2141,9 @@
             <button onclick="renderTeacherDashboard('classes')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ${activeTab === 'classes' ? 'bg-blue-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
               🏫 Ангиуд
             </button>
+            <button onclick="renderTeacherDashboard('dbview')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ${activeTab === 'dbview' ? 'bg-emerald-700 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
+              🗄️ Өгөгдлийн сан
+            </button>
             <button onclick="renderTeacherDashboard('setup')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold ${activeTab === 'setup' ? 'bg-blue-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}">
               ⚙️ Firebase холбох
             </button>
@@ -1842,97 +2159,53 @@
       else if (activeTab === 'examcms') renderTeacherExamCMSTab();
       else if (activeTab === 'bell') renderTeacherBellTab();
       else if (activeTab === 'classes') renderTeacherClassesTab();
+      else if (activeTab === 'dbview') renderTeacherDbViewerTab();
       else renderTeacherSetupTab();
     }
 
-    function renderTeacherDirectoryTab9() {
-      document.getElementById('teacherTabBody').innerHTML = `
-        <div class="space-y-4">
-          <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200 flex flex-wrap items-center justify-between gap-2">
-            <div>
-              <h4 class="font-bold text-indigo-950 text-sm">🔑 Firebase <code>grade9_students</code> хавтаснаас шууд уншигдсан сурагчид (${grade9Directory.length})</h4>
-              <p class="text-xs text-indigo-800 mt-0.5">Таны үндсэн өгөгдлийн санд өөрчлөлт оруулахгүйгээр зөвхөн уншиж нэвтрүүлнэ.</p>
-            </div>
-          </div>
-          <div class="overflow-x-auto border border-slate-200 rounded-xl">
-            <table class="w-full text-xs sm:text-sm text-left border-collapse">
-              <thead class="bg-slate-100 text-slate-800 uppercase text-xs">
-                <tr>
-                  <th class="p-3 border-b">Анги (className)</th>
-                  <th class="p-3 border-b">Сурагчийн нэр (name)</th>
-                  <th class="p-3 border-b">Нууц код (password)</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-slate-200">
-                ${grade9Directory.length === 0 ? `<tr><td colspan="3" class="p-5 text-center text-slate-400">grade9_students хавтаснаас өгөгдөл татаж байна...</td></tr>` :
-                  grade9Directory.map(u => `
-                    <tr>
-                      <td class="p-3 font-bold text-blue-900">${u.className}</td>
-                      <td class="p-3 font-semibold">${u.name}</td>
-                      <td class="p-3 font-mono font-bold text-indigo-700">${u.password}</td>
-                    </tr>
-                  `).join('')
-                }
-              </tbody>
-            </table>
-          </div>
-        </div>
-      `;
-    }
-
-    // Tab 1: Reports & Visits
+    // Tab 1: Student Reports & Grading
     function renderTeacherReportsTab() {
-      const filtered = selectedClassFilter === "ALL"
+      const filtered = selectedClassFilter === 'ALL'
         ? teacherSubmissions
-        : teacherSubmissions.filter(s => s.className === selectedClassFilter);
+        : teacherSubmissions.filter(s => normalizeClass9(s.className) === normalizeClass9(selectedClassFilter));
 
       document.getElementById('teacherTabBody').innerHTML = `
         <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
           <div class="flex items-center gap-2">
             <span class="text-xs font-bold text-slate-600">Анги шүүх:</span>
-            <select onchange="selectedClassFilter=this.value; renderTeacherReportsTab()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-sm bg-white">
+            <select onchange="selectedClassFilter=this.value; renderTeacherReportsTab()" class="px-3 py-1.5 rounded-xl border border-slate-300 text-sm bg-white font-semibold">
               <option value="ALL" ${selectedClassFilter==='ALL'?'selected':''}>Бүх анги (${teacherSubmissions.length})</option>
               ${classesList.map(c => `<option value="${c}" ${selectedClassFilter===c?'selected':''}>${c} анги</option>`).join('')}
             </select>
           </div>
-          <div class="flex flex-wrap gap-2">
-            <button onclick="renderTeacherDashboard('reports')" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold hover:bg-slate-50">🔄 Шинэчлэх</button>
-            <button onclick="exportTeacherCSV()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">📥 Excel (CSV) татах</button>
-            <button onclick="printAllTeacherReport()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold">🖨️ Тайлан хэвлэх</button>
-          </div>
+          <button onclick="exportReportsCSV9()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+            📥 Excel (CSV) тайлан татах
+          </button>
         </div>
 
         <div class="overflow-x-auto border border-slate-200 rounded-xl">
-          <table class="w-full text-sm text-left border-collapse">
-            <thead class="bg-slate-100 text-slate-800 text-xs uppercase">
+          <table class="w-full text-xs sm:text-sm text-left border-collapse">
+            <thead class="bg-slate-100 text-slate-800 uppercase text-xs">
               <tr>
                 <th class="p-3 border-b">Анги</th>
                 <th class="p-3 border-b">Сурагчийн нэр</th>
-                <th class="p-3 border-b">PIN</th>
                 <th class="p-3 border-b">Ахиц</th>
                 <th class="p-3 border-b">Шалгалт</th>
-                <th class="p-3 border-b">Алтан хонх</th>
-                <th class="p-3 border-b">Багшийн үнэлгээ</th>
+                <th class="p-3 border-b">Багшийн дүн</th>
                 <th class="p-3 border-b">Үйлдэл</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-200">
-              ${filtered.length === 0 ? `<tr><td colspan="8" class="p-6 text-center text-slate-400">Энэ ангид одоогоор сурагч материал илгээгээгүй байна.</td></tr>` :
-                filtered.map((s, idx) => `
+              ${filtered.length === 0 ? `<tr><td colspan="6" class="p-6 text-center text-slate-400">Одоогоор илгээсэн сурагч алга байна.</td></tr>` :
+                filtered.map((st, idx) => `
                   <tr class="hover:bg-slate-50">
-                    <td class="p-3 font-bold text-blue-900">${s.className}</td>
-                    <td class="p-3 font-semibold">${s.studentName}</td>
-                    <td class="p-3 font-mono text-xs text-slate-500">${s.pin || '-'}</td>
-                    <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs">${s.progressPct}% (${s.completedCount || ''})</span></td>
-                    <td class="p-3 font-bold">${s.examScore}</td>
-                    <td class="p-3 font-bold text-amber-600">${s.bellScore || 0}</td>
-                    <td class="p-3">
-                      ${s.teacherGrade ? `<span class="px-2.5 py-0.5 rounded-full bg-purple-100 text-purple-800 font-bold text-xs">${s.teacherGrade}</span>` : '<span class="text-xs text-slate-400">Үнэлээгүй</span>'}
-                    </td>
-                    <td class="p-3">
-                      <button onclick="viewStudentSubmission(${idx})" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white hover:bg-blue-700 font-semibold text-xs">
-                        Шалгах & Оноо тавих
-                      </button>
+                    <td class="p-3 font-bold text-blue-900">${st.className}</td>
+                    <td class="p-3 font-semibold">${st.studentName}</td>
+                    <td class="p-3"><span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-xs">${st.progressPct || 0}%</span></td>
+                    <td class="p-3 font-bold">${st.examScore || 'Өгөөгүй'}</td>
+                    <td class="p-3 font-bold text-purple-700">${st.teacherGrade || '-'}</td>
+                    <td class="p-3 flex flex-wrap gap-1.5">
+                      <button onclick="openStudentDetail9('${st.className}', '${st.studentName.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 text-xs font-bold">Харах & Дүгнэх</button>
                     </td>
                   </tr>
                 `).join('')
@@ -1943,409 +2216,292 @@
       `;
     }
 
-    let activeGradingStudent = null;
-
-    function viewStudentSubmission(filteredIdx) {
-      const filtered = selectedClassFilter === "ALL"
-        ? teacherSubmissions
-        : teacherSubmissions.filter(s => s.className === selectedClassFilter);
-      const s = filtered[filteredIdx];
-      if (!s) return;
-      activeGradingStudent = s;
-
-      document.getElementById('sdTitle').textContent = `${s.studentName} (${s.className}) — Блумын 3 түвшний гүйцэтгэл`;
-      document.getElementById('sdMeta').textContent = `Ахиц: ${s.progressPct}% | Шалгалт: ${s.examScore} | Илгээсэн: ${s.updatedAt}`;
-
+    function openStudentDetail9(cls, name) {
+      const st = teacherSubmissions.find(s => s.className === cls && s.studentName === name);
+      if (!st) return;
+      document.getElementById('sdTitle').textContent = `${st.studentName} (${st.className})`;
+      document.getElementById('sdMeta').textContent = `Ахиц: ${st.progressPct || 0}% | Шалгалт: ${st.examScore || 'Өгөөгүй'} | Шинэчлэгдсэн: ${st.updatedAt || '-'}`;
       document.getElementById('sdBody').innerHTML = `
-        <div class="p-4 rounded-xl bg-purple-50 border border-purple-200 flex flex-col sm:flex-row sm:items-end gap-3">
-          <div class="w-full sm:w-40">
-            <label class="block text-xs font-bold text-purple-900 mb-1">🏅 Багшийн нийт оноо / дүн</label>
-            <input type="text" id="tgScoreInput" value="${s.teacherGrade || ''}" placeholder="жнь: 95% (A)"
-              class="w-full px-3 py-2 rounded-xl border border-purple-300 text-sm bg-white font-bold">
+        <div class="p-4 rounded-xl bg-purple-50 border border-purple-200 space-y-2.5">
+          <div class="font-bold text-purple-900 text-xs uppercase">🏅 Багшийн үнэлгээ & Тэмдэглэл</div>
+          <div class="flex flex-wrap gap-2">
+            <input type="text" id="gradeInp9" value="${st.teacherGrade || ''}" placeholder="Дүн (жнь: 95% / A)" class="px-3 py-1.5 rounded-xl border border-purple-300 text-xs bg-white w-36">
+            <input type="text" id="noteInp9" value="${st.teacherNote || ''}" placeholder="Сурагчид харагдах тайлбар..." class="flex-1 min-w-[180px] px-3 py-1.5 rounded-xl border border-purple-300 text-xs bg-white">
+            <button onclick="saveTeacherGrade9('${st.className}', '${st.studentName.replace(/'/g, "\\'")}')" class="px-4 py-1.5 rounded-xl bg-purple-700 text-white text-xs font-bold">Хадгалах</button>
           </div>
-          <div class="flex-1">
-            <label class="block text-xs font-bold text-purple-900 mb-1">💬 Багшийн санал / Зөвлөмж</label>
-            <input type="text" id="tgNoteInput" value="${s.teacherNote || ''}" placeholder="Сайн хийсэн байна, 3-р түвшний файлаа шалгаарай..."
-              class="w-full px-3 py-2 rounded-xl border border-purple-300 text-sm bg-white">
-          </div>
-          <button onclick="saveTeacherGrade()" class="px-4 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white text-xs font-bold shrink-0">
-            💾 Үнэлгээ хадгалах
-          </button>
         </div>
-
-        ${topics.map(t => {
-          const a1 = (s.bloom1 && s.bloom1[t.id]) ? s.bloom1[t.id] : "";
-          const a2 = (s.bloom2 && s.bloom2[t.id]) ? s.bloom2[t.id] : "";
-          const a3 = (s.bloom3 && s.bloom3[t.id]) ? s.bloom3[t.id] : "";
-          const fl = (s.fileLinks && s.fileLinks[t.id]) ? s.fileLinks[t.id] : "";
-          const q = (s.topicQuizzes && s.topicQuizzes[t.id]) ? s.topicQuizzes[t.id] : "Өгөөгүй";
-          return `
-            <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-              <div class="flex justify-between items-center font-bold text-blue-900">
-                <span>${t.code}. ${t.title}</span>
-                <span class="text-xs bg-white px-2.5 py-0.5 rounded-full border border-slate-200 text-slate-700">Тест: ${q}</span>
-              </div>
-              <div class="text-xs text-slate-700"><span class="font-bold text-emerald-700">[Түвшин 1 • 2 оноо]:</span> ${a1 || '<span class="text-slate-400">Бичээгүй</span>'}</div>
-              <div class="text-xs text-slate-700"><span class="font-bold text-amber-700">[Түвшин 2 • 3 оноо]:</span> ${a2 || '<span class="text-slate-400">Бичээгүй</span>'}</div>
-              <div class="text-xs text-slate-700"><span class="font-bold text-purple-700">[Түвшин 3 • 5 оноо]:</span> ${a3 || '<span class="text-slate-400">Бичээгүй</span>'}</div>
-              ${fl ? `<div class="text-xs pt-1"><a href="${fl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-100 text-blue-800 font-bold hover:underline">🔗 Хавсаргасан файл нээх</a></div>` : ''}
-            </div>
-          `;
-        }).join('')}
+        ${topics.map(t => `
+          <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-1 text-xs">
+            <div class="font-bold text-blue-900">${t.code}. ${t.title} <span class="text-slate-500 font-normal">[Тест: ${st.topicQuizzes?.[t.id] || '-'}]</span></div>
+            <div><b>🟢 Түвшин 1:</b> ${st.bloom1?.[t.id] || '<span class="text-slate-400">Бичээгүй</span>'}</div>
+            <div><b>🟡 Түвшин 2:</b> ${st.bloom2?.[t.id] || '<span class="text-slate-400">Бичээгүй</span>'}</div>
+            <div><b>🟣 Түвшин 3:</b> ${st.bloom3?.[t.id] || '<span class="text-slate-400">Бичээгүй</span>'}</div>
+            ${st.fileLinks?.[t.id] ? `<div>🔗 <a href="${st.fileLinks[t.id]}" target="_blank" class="text-blue-600 underline">${st.fileLinks[t.id]}</a></div>` : ''}
+          </div>
+        `).join('')}
       `;
-
-      const modal = document.getElementById('studentDetailModal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    async function saveTeacherGrade() {
-      if (!activeGradingStudent) return;
-      const gradeVal = document.getElementById('tgScoreInput').value.trim();
-      const noteVal = document.getElementById('tgNoteInput').value.trim();
-
-      activeGradingStudent.teacherGrade = gradeVal;
-      activeGradingStudent.teacherNote = noteVal;
-
-      if (isFirebaseLive && db) {
-        try {
-          const docId = `${activeGradingStudent.className}_${activeGradingStudent.studentName.replace(/\s+/g, '_')}`;
-          await db.collection("mt9_submissions").doc(docId).set({
-            teacherGrade: gradeVal,
-            teacherNote: noteVal
-          }, { merge: true });
-        } catch (e) {
-          console.error(e);
-        }
-      } else {
-        let localList = JSON.parse(localStorage.getItem('mt9_demo_submissions') || "[]");
-        const idx = localList.findIndex(x => x.studentName === activeGradingStudent.studentName && x.className === activeGradingStudent.className);
-        if (idx >= 0) {
-          localList[idx].teacherGrade = gradeVal;
-          localList[idx].teacherNote = noteVal;
-          localStorage.setItem('mt9_demo_submissions', JSON.stringify(localList));
-        }
-      }
-
-      renderTeacherReportsTab();
-      showToast(`<b>${activeGradingStudent.studentName}</b> сурагчийн үнэлгээ (${gradeVal}) хадгалагдлаа!`, "🏅");
+      document.getElementById('studentDetailModal').classList.remove('hidden');
+      document.getElementById('studentDetailModal').classList.add('flex');
     }
 
     function closeStudentDetail() {
-      const modal = document.getElementById('studentDetailModal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
+      document.getElementById('studentDetailModal').classList.add('hidden');
+      document.getElementById('studentDetailModal').classList.remove('flex');
     }
 
-    function exportTeacherCSV() {
-      if (!teacherSubmissions.length) return showToast("Татах өгөгдөл одоогоор алга байна.", "⚠️");
-      let csv = "\uFEFFАнги,Сурагчийн нэр,Судалсан ахиц (%),Нэгдсэн шалгалт,Багшийн үнэлгээ,Багшийн санал,Хандалтын тоо,Илгээсэн огноо\n";
+    async function saveTeacherGrade9(cls, name) {
+      const grade = document.getElementById('gradeInp9').value.trim();
+      const note = document.getElementById('noteInp9').value.trim();
+      if (isFirebaseLive && db) {
+        const docId = `${cls}_${name.replace(/\s+/g, '_')}`;
+        await db.collection("mt9_submissions").doc(docId).set({ teacherGrade: grade, teacherNote: note }, { merge: true });
+        showToast(`<b>${name}</b> сурагчийн үнэлгээ хадгалагдлаа!`, "🏅");
+      }
+    }
+
+    function exportReportsCSV9() {
+      if (!teacherSubmissions.length) return showToast("Татах тайлан алга.", "⚠️");
+      let csv = "\uFEFFАнги,Сурагчийн нэр,Ахиц (%),Шалгалт,Алтан хонх,Багшийн дүн,Огноо\n";
       teacherSubmissions.forEach(s => {
-        csv += `"${s.className}","${s.studentName}","${s.progressPct}%","${s.examScore}","${s.teacherGrade || '-'}","${(s.teacherNote || '').replace(/"/g, '""')}","${s.visits || 1}","${s.updatedAt}"\n`;
+        csv += `"${s.className}","${s.studentName}","${s.progressPct || 0}%","${s.examScore || 'Өгөөгүй'}","${s.bellScore || 0}","${s.teacherGrade || '-'}","${s.updatedAt || ''}"\n`;
       });
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement("a");
       link.href = URL.createObjectURL(blob);
-      link.download = `MT9_Bagshiin_Tailan_${new Date().toISOString().slice(0,10)}.csv`;
+      link.download = `Grade9_ICT_Tailan_${new Date().toISOString().slice(0,10)}.csv`;
       link.click();
     }
 
-    function printAllTeacherReport() {
-      if (!teacherSubmissions.length) return showToast("Хэвлэх өгөгдөл алга байна.", "⚠️");
-      document.getElementById('printArea').innerHTML = `
-        <h2 style="color:#1e3a8a; border-bottom:2px solid #1e3a8a; padding-bottom:6px; margin-bottom:12px; font-size:18px; font-weight:800;">
-          МЭДЭЭЛЛИЙН ТЕХНОЛОГИ IX — БАГШИЙН НЭГДСЭН ТАЙЛАН
-        </h2>
-        <p style="font-size:13px; margin-bottom:12px;">Нийт сайтын хандалт: <b>${totalSiteVisits}</b> | Нийт сурагч: <b>${teacherSubmissions.length}</b> | Огноо: ${new Date().toLocaleString('mn-MN')}</p>
-        <table style="width:100%; border-collapse:collapse; font-size:12px;">
-          <thead>
-            <tr style="background:#f1f5f9;">
-              <th style="border:1px solid #cbd5e1; padding:6px;">Анги</th>
-              <th style="border:1px solid #cbd5e1; padding:6px;">Сурагчийн нэр</th>
-              <th style="border:1px solid #cbd5e1; padding:6px;">Ахиц</th>
-              <th style="border:1px solid #cbd5e1; padding:6px;">Шалгалт</th>
-              <th style="border:1px solid #cbd5e1; padding:6px;">Огноо</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${teacherSubmissions.map(s => `
-              <tr>
-                <td style="border:1px solid #cbd5e1; padding:6px;">${s.className}</td>
-                <td style="border:1px solid #cbd5e1; padding:6px;">${s.studentName}</td>
-                <td style="border:1px solid #cbd5e1; padding:6px;">${s.progressPct}%</td>
-                <td style="border:1px solid #cbd5e1; padding:6px;">${s.examScore}</td>
-                <td style="border:1px solid #cbd5e1; padding:6px;">${s.updatedAt}</td>
-              </tr>
-            `).join('')}
-          </tbody>
-        </table>
-      `;
-      window.print();
+    // Tab 2: Grade 9 Students Directory (grade9_students хавтаснаас унших)
+    async function autoDetectStudentCollection9() {
+      if (!db) return;
+      const candidates = ["students", "users", "grade_9_students", "9_students", "shared_students_directory"];
+      for (const col of candidates) {
+        try {
+          const snap = await db.collection(col).limit(5).get();
+          if (!snap.empty) {
+            activeStudentCollectionName = col;
+            localStorage.setItem('mt9_student_col_name', col);
+            await refreshGrade9DirectoryNow();
+            return;
+          }
+        } catch (e) {}
+      }
     }
 
-    // Tab 2: Curriculum CMS (Edit / Add / Delete Lessons)
-    let editingTopicIdx = null;
+    async function changeStudentCollectionName9() {
+      const inp = document.getElementById('studentColNameInp');
+      const val = (inp?.value || "").trim();
+      if (!val) return showToast("Хавтасны (Collection) нэр бичнэ үү!", "⚠️");
+      activeStudentCollectionName = val;
+      localStorage.setItem('mt9_student_col_name', val);
+      await refreshGrade9DirectoryNow();
+    }
 
+    async function refreshGrade9DirectoryNow() {
+      if (!db) return;
+      grade9SyncError = "";
+      try {
+        const snap = await db.collection(activeStudentCollectionName).get();
+        grade9Directory = snap.docs.map(d => {
+          const data = d.data();
+          return {
+            id: d.id,
+            className: data.className || data.class || data.angi || "",
+            name: data.name || data.studentName || data.ner || data.fullName || "",
+            studentName: data.name || data.studentName || data.ner || data.fullName || "",
+            password: String(data.password || data.pin || data.code || ""),
+            pin: String(data.password || data.pin || data.code || "")
+          };
+        });
+        const foundClasses = [...new Set(grade9Directory.map(u => u.className).filter(Boolean))].sort();
+        if (foundClasses.length > 0) {
+          foundClasses.forEach(c => {
+            if (!classesList.includes(c)) classesList.push(c);
+          });
+          renderClassDropdown();
+        }
+        const cntEl = document.getElementById('teacherDirCount');
+        if (cntEl) cntEl.textContent = grade9Directory.length;
+        renderTeacherDirectoryTab9();
+        showToast(`<code>${activeStudentCollectionName}</code> хавтаснаас <b>${grade9Directory.length}</b> сурагч татагдлаа!`, "🔄");
+      } catch (err) {
+        grade9SyncError = err.message || "Унших эрх хаалттай байна";
+        renderTeacherDirectoryTab9();
+      }
+    }
+
+    function renderTeacherDirectoryTab9() {
+      const body = document.getElementById('teacherTabBody');
+      if (!body) return;
+      body.innerHTML = `
+        <div class="space-y-4">
+          <div class="p-4 rounded-xl bg-indigo-50 border border-indigo-200 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h4 class="font-bold text-indigo-950 text-sm">🔑 9-р ангийн сурагчдын бүртгэл ба Нууц код</h4>
+                <p class="text-xs text-indigo-800 mt-0.5">Firebase дээрх <code>${activeStudentCollectionName}</code> хавтаснаас татаж байна (Нийт: <b>${grade9Directory.length}</b> сурагч).</p>
+              </div>
+              <button onclick="refreshGrade9DirectoryNow()" class="px-3.5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-600 text-white text-xs font-bold">
+                🔄 Дахин татах
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-indigo-200/70">
+              <span class="text-xs font-bold text-indigo-950">Firebase хавтасны нэр (Collection):</span>
+              <input type="text" id="studentColNameInp" value="${activeStudentCollectionName}" placeholder="жнь: grade9_students эсвэл students"
+                class="px-3 py-1.5 rounded-xl border border-indigo-300 bg-white text-xs font-mono w-56">
+              <button onclick="changeStudentCollectionName9()" class="px-3.5 py-1.5 rounded-xl bg-white border border-indigo-300 text-indigo-900 hover:bg-indigo-100 text-xs font-bold">
+                📂 Энэ хавтаснаас татах
+              </button>
+            </div>
+          </div>
+          ${grade9SyncError ? `
+            <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs space-y-1.5">
+              <div class="font-bold">⚠️ Холболтын анхааруулга: ${grade9SyncError}</div>
+              <div>Шийдэл: Firebase Console → <b>Authentication → Sign-in method</b> хэсэгт <b>Anonymous</b>-ийг <b>Enable</b> болгоно уу (эсвэл Firestore Rules дээр <code>allow read, write: if true;</code> болгоно уу).</div>
+            </div>
+          ` : ''}
+          <div class="overflow-x-auto border border-slate-200 rounded-xl max-h-[480px] overflow-y-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse">
+              <thead class="bg-slate-100 text-slate-800 uppercase text-xs sticky top-0">
+                <tr>
+                  <th class="p-3 border-b">#</th>
+                  <th class="p-3 border-b">Анги (className)</th>
+                  <th class="p-3 border-b">Сурагчийн нэр (name)</th>
+                  <th class="p-3 border-b">Нууц код (password)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200">
+                ${grade9Directory.length === 0 ? `<tr><td colspan="4" class="p-6 text-center text-slate-400">Сурагчийн мэдээлэл олдсонгүй. Firebase Console дээрх сурагчидтай хавтасны нэрийг дээрх нүдэнд бичээд <b>«📂 Энэ хавтаснаас татах»</b> дарна уу.</td></tr>` :
+                  grade9Directory.map((u, i) => `
+                    <tr class="hover:bg-slate-50">
+                      <td class="p-3 text-slate-400">${i + 1}</td>
+                      <td class="p-3 font-bold text-indigo-900">${u.className || '-'}</td>
+                      <td class="p-3 font-semibold">${u.name || '-'}</td>
+                      <td class="p-3 font-mono font-bold text-emerald-700">${u.password || '-'}</td>
+                    </tr>
+                  `).join('')
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    // Tab 3: Curriculum CMS (Шинэ сэдэв нэмэх, засах, устгах)
     function renderTeacherCMSTab() {
       document.getElementById('teacherTabBody').innerHTML = `
-        <div class="flex flex-wrap justify-between items-center gap-3 mb-4">
-          <p class="text-xs sm:text-sm text-slate-600">Та эндээс хичээлийн сэдэв, онол, даалгаврыг шинээр нэмэх, засах эсвэл устгах боломжтой.</p>
-          <div class="flex gap-2">
-            <button onclick="openTopicEditor(-1)" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
-              + Шинэ хичээл нэмэх
-            </button>
-            <button onclick="resetDefaultCurriculum()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-slate-600 hover:bg-slate-50 text-xs font-semibold">
-              Анхны хэвд оруулах
-            </button>
-          </div>
-        </div>
-
-        <div id="cmsEditorBox" class="hidden mb-6 p-5 bg-blue-50/70 border border-blue-200 rounded-2xl space-y-3"></div>
-
-        <div class="space-y-2.5">
-          ${topics.map((t, idx) => `
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50">
-              <div>
-                <div class="text-xs text-slate-500 font-semibold">${t.chapter || 'Бүлэг'}</div>
-                <div class="font-bold text-slate-900 text-sm">${t.code}. ${t.title} <span class="text-blue-600 font-normal">${t.enTitle || ''}</span></div>
-              </div>
-              <div class="flex gap-2 shrink-0">
-                <button onclick="openTopicEditor(${idx})" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-blue-800">
-                  ✏️ Засах
-                </button>
-                <button onclick="deleteTopic(${idx})" class="px-3 py-1.5 rounded-lg bg-rose-50 border border-rose-200 hover:bg-rose-100 text-xs font-semibold text-rose-700">
-                  🗑️ Устгах
-                </button>
-              </div>
+        <div class="space-y-4">
+          <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h4 class="font-bold text-blue-950 text-sm">✏️ Хичээлийн онол & Даалгаврын удирдлага (CMS)</h4>
+              <p class="text-xs text-blue-800 mt-0.5">Шинэ сэдэв нэмэх, одоо байгаа сэдвийн онолыг өргөжүүлэх боломжтой (HTML шошго <code>&lt;h3&gt;</code>, <code>&lt;p&gt;</code>, <code>&lt;ul&gt;</code>, <code>&lt;li&gt;</code> дэмжинэ).</p>
             </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    function openTopicEditor(idx) {
-      editingTopicIdx = idx;
-      const isNew = idx === -1;
-      const t = isNew ? {
-        id: "t_custom_" + Date.now(),
-        chapter: "Бүлэг 2: Боловсруулах технологи",
-        code: "2.5",
-        title: "",
-        enTitle: "",
-        igcse: "IGCSE ICT",
-        theory: "<h3>1. Шинэ сэдвийн тайлбар</h3><p>Хичээлийн агуулгаа энд бичнэ үү...</p>",
-        simId: "",
-        bloom1: "Түвшин 1 (Ойлгох): ",
-        bloom2: "Түвшин 2 (Хэрэглэх): ",
-        bloom3: "Түвшин 3 (Бүтээх): ",
-        quiz: []
-      } : topics[idx];
-
-      const box = document.getElementById('cmsEditorBox');
-      box.classList.remove('hidden');
-      box.innerHTML = `
-        <h4 class="font-extrabold text-blue-900 text-base">${isNew ? '➕ Шинэ хичээл нэмэх' : `✏️ Хичээл засах: ${t.code} ${t.title}`}</h4>
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <div>
-            <label class="block text-xs font-semibold mb-1">Бүлгийн нэр</label>
-            <input type="text" id="edChapter" value="${t.chapter || ''}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">Сэдвийн дугаар (жнь: 2.5)</label>
-            <input type="text" id="edCode" value="${t.code}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold mb-1">Англи нэршил (IGCSE)</label>
-            <input type="text" id="edEn" value="${t.enTitle || ''}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-          </div>
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1">Сэдвийн гарчиг</label>
-          <input type="text" id="edTitle" value="${t.title}" placeholder="Жишээ: Вэб хуудас хөгжүүлэх үндэс" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-        </div>
-        <div>
-          <label class="block text-xs font-semibold mb-1">Онолын агуулга (HTML эсвэл энгийн текст)</label>
-          <textarea id="edTheory" rows="6" class="w-full p-3 rounded-xl border border-slate-300 text-xs font-mono bg-white">${t.theory.trim()}</textarea>
-        </div>
-        <div class="space-y-2.5 bg-white p-3.5 rounded-xl border border-blue-200">
-          <div class="text-xs font-extrabold text-blue-900">🎯 Блумын таксономийн 3 түвшний даалгавар (2 + 3 + 5 = 10 оноо)</div>
-          <div>
-            <label class="block text-xs font-semibold text-emerald-800 mb-1">🟢 Түвшин 1: Сэргээн санах / Ойлгох (2 оноо)</label>
-            <input type="text" id="edBloom1" value="${t.bloom1 || t.task1 || ''}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-slate-50">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-amber-800 mb-1">🟡 Түвшин 2: Хэрэглэх / Задлан шинжлэх (3 оноо)</label>
-            <input type="text" id="edBloom2" value="${t.bloom2 || t.task2 || ''}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-slate-50">
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-purple-800 mb-1">🟣 Түвшин 3: Үнэлэх / Бүтээх — Практик (5 оноо)</label>
-            <input type="text" id="edBloom3" value="${t.bloom3 || ''}" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-slate-50">
-          </div>
-        </div>
-        <div class="flex justify-end gap-2 pt-2">
-          <button onclick="document.getElementById('cmsEditorBox').classList.add('hidden')" class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-xs font-semibold">Болих</button>
-          <button onclick="saveEditedTopic()" class="px-5 py-2 rounded-xl bg-blue-900 text-white text-xs font-bold">💾 Хадгалах</button>
-        </div>
-      `;
-      box.scrollIntoView({ behavior: 'smooth' });
-    }
-
-    async function saveEditedTopic() {
-      const title = document.getElementById('edTitle').value.trim();
-      if (!title) return showToast("Сэдвийн гарчгийг оруулна уу!", "⚠️");
-
-      const updatedObj = {
-        ...(editingTopicIdx === -1 ? { id: "t_custom_" + Date.now(), simId: "", quiz: [] } : topics[editingTopicIdx]),
-        chapter: document.getElementById('edChapter').value.trim(),
-        code: document.getElementById('edCode').value.trim(),
-        title: title,
-        enTitle: document.getElementById('edEn').value.trim(),
-        theory: document.getElementById('edTheory').value,
-        bloom1: document.getElementById('edBloom1').value.trim(),
-        bloom2: document.getElementById('edBloom2').value.trim(),
-        bloom3: document.getElementById('edBloom3').value.trim()
-      };
-
-      if (editingTopicIdx === -1) topics.push(updatedObj);
-      else topics[editingTopicIdx] = updatedObj;
-
-      await persistCurriculumAndClasses();
-      renderTeacherCMSTab();
-      renderSidebar();
-      showToast("Хичээлийн өөрчлөлт амжилттай хадгалагдлаа!", "✅");
-    }
-
-    async function deleteTopic(idx) {
-      if (topics.length <= 1) return showToast("Хамгийн багадаа 1 хичээл үлдэх ёстой.", "⚠️");
-      topics.splice(idx, 1);
-      await persistCurriculumAndClasses();
-      renderTeacherCMSTab();
-      renderSidebar();
-      showToast("Сэдэв устгагдлаа.", "🗑️");
-    }
-
-    async function resetDefaultCurriculum() {
-      topics = JSON.parse(JSON.stringify(defaultTopics));
-      await persistCurriculumAndClasses();
-      renderTeacherCMSTab();
-      renderSidebar();
-      showToast("Үндэсний хөтөлбөрийн анхны 7 сэдэв сэргээгдлээ.", "🔄");
-    }
-
-    // Tab 3: Class Management (Add / Remove Classes)
-    function renderTeacherClassesTab() {
-      document.getElementById('teacherTabBody').innerHTML = `
-        <div class="space-y-5">
-          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200">
-            <h4 class="font-bold text-slate-900 text-sm sm:text-base mb-1">Шинэ анги нэмэх</h4>
-            <p class="text-xs text-slate-500 mb-3">Жишээ нь: <b>9Е</b>, <b>9Ё</b>, эсвэл <b>IGCSE-9</b> гэж бичээд нэмнэ үү.</p>
-            <div class="flex flex-wrap gap-2.5">
-              <input type="text" id="newClassInput" placeholder="Ангийн нэр (жнь: 9Е)..." onkeydown="if(event.key==='Enter') addNewClass()"
-                class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm bg-white w-56 focus:outline-none focus:ring-2 focus:ring-blue-500">
-              <button onclick="addNewClass()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold">
-                ➕ Нэмэх
-              </button>
-              <button onclick="resetDefaultClasses()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-600 text-xs font-semibold ml-auto">
-                Анхны ангиудыг сэргээх
-              </button>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="resetAll7Topics9()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold">🔄 Бүх 7 сэдвийг сэргээх</button>
+              <button onclick="addNewTopic9()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">+ Шинэ сэдэв нэмэх</button>
+              <button onclick="saveTopicsToCloud9()" class="px-4 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold">☁️ Cloud руу хадгалах</button>
             </div>
           </div>
-
-          <div>
-            <h4 class="font-bold text-slate-800 text-sm mb-3">Бүртгэлтэй ангиуд (${classesList.length})</h4>
-            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-              ${classesList.map((cls, idx) => `
-                <div class="flex items-center justify-between p-3.5 rounded-xl border border-slate-200 bg-white shadow-2xs">
-                  <div class="font-extrabold text-blue-900 text-base">${cls} <span class="text-xs font-normal text-slate-500">анги</span></div>
-                  <button onclick="removeClass(${idx})" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-semibold">
-                    Хасах
-                  </button>
+          <div class="space-y-3">
+            ${topics.map((t, idx) => `
+              <details class="border border-slate-200 rounded-xl p-3.5 bg-slate-50">
+                <summary class="font-bold text-sm text-blue-900 cursor-pointer flex items-center justify-between">
+                  <span>${t.code}. ${t.title} <span class="text-xs font-normal text-slate-500">(${t.chapter || ''})</span></span>
+                </summary>
+                <div class="mt-3 space-y-2.5 text-xs">
+                  <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                    <input type="text" value="${t.chapter || ''}" onchange="topics[${idx}].chapter=this.value" placeholder="Бүлгийн нэр" class="p-2 rounded-lg border bg-white">
+                    <input type="text" value="${t.code || ''}" onchange="topics[${idx}].code=this.value" placeholder="Дугаар (жнь: 3.1)" class="p-2 rounded-lg border bg-white">
+                    <input type="text" value="${t.enTitle || ''}" onchange="topics[${idx}].enTitle=this.value" placeholder="Англи гарчиг" class="p-2 rounded-lg border bg-white">
+                  </div>
+                  <input type="text" value="${t.title}" onchange="topics[${idx}].title=this.value" placeholder="Сэдвийн гарчиг" class="w-full p-2 rounded-lg border bg-white font-bold">
+                  <div>
+                    <label class="block font-bold text-slate-600 mb-1">📖 Онол & Мэдлэгийн агуулга:</label>
+                    <textarea rows="6" onchange="topics[${idx}].theory=this.value" class="w-full p-2.5 rounded-lg border bg-white font-mono text-xs leading-relaxed">${t.theory}</textarea>
+                  </div>
+                  <input type="text" value="${t.bloom1 || ''}" onchange="topics[${idx}].bloom1=this.value" placeholder="🟢 Блум 1 (Ойлгох • 2 оноо)" class="w-full p-2 rounded-lg border bg-white">
+                  <input type="text" value="${t.bloom2 || ''}" onchange="topics[${idx}].bloom2=this.value" placeholder="🟡 Блум 2 (Хэрэглэх • 3 оноо)" class="w-full p-2 rounded-lg border bg-white">
+                  <input type="text" value="${t.bloom3 || ''}" onchange="topics[${idx}].bloom3=this.value" placeholder="🟣 Блум 3 (Бүтээх • 5 оноо)" class="w-full p-2 rounded-lg border bg-white">
+                  <div class="pt-1 flex justify-end">
+                    <button onclick="removeTopic9(${idx})" class="px-3 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 font-bold hover:bg-rose-100">🗑️ Энэ сэдвийг устгах</button>
+                  </div>
                 </div>
-              `).join('')}
-            </div>
+              </details>
+            `).join('')}
           </div>
         </div>
       `;
     }
 
-    async function addNewClass() {
-      const inp = document.getElementById('newClassInput');
-      const val = inp.value.trim();
-      if (!val) return showToast("Ангийн нэрийг бичнэ үү!", "⚠️");
-      if (classesList.includes(val)) return showToast(`<b>${val}</b> анги аль хэдийн бүртгэлтэй байна.`, "⚠️");
-
-      classesList.push(val);
-      inp.value = "";
-      await persistCurriculumAndClasses();
-      renderClassDropdown();
-      renderTeacherClassesTab();
-      showToast(`<b>${val}</b> анги амжилттай нэмэгдлээ!`, "✅");
+    function addNewTopic9() {
+      const nextNum = topics.length + 1;
+      topics.push({
+        id: "t_custom_" + Date.now(),
+        chapter: "Бүлэг 3: Нэмэлт хичээлүүд",
+        code: `3.${nextNum}`,
+        title: "Шинэ хичээлийн сэдэв",
+        enTitle: "(New Topic)",
+        igcse: "IGCSE ICT",
+        theory: `<h3>1. Үндсэн ойлголт</h3><p>Энд хичээлийн онол, тайлбарыг бичнэ үү...</p><ul><li>Чухал санаа 1</li><li>Чухал санаа 2</li></ul>`,
+        simId: "none",
+        bloom1: "Үндсэн ойлголтыг тайлбарлана уу.",
+        bloom2: "Жишээн дээр задлан шинжилнэ үү.",
+        bloom3: "Практик даалгавар гүйцэтгэнэ үү.",
+        quiz: []
+      });
+      renderTeacherCMSTab();
+      showToast("Шинэ сэдэв жагсаалтын доод талд нэмэгдлээ! Дотор нь орж онолоо бичээд <b>Cloud руу хадгалах</b> дарна уу.", "➕");
     }
 
-    async function removeClass(idx) {
-      if (classesList.length <= 1) {
-        return showToast("Хамгийн багадаа 1 анги үлдэх ёстой.", "⚠️");
+    async function resetAll7Topics9() {
+      topics = JSON.parse(JSON.stringify(defaultTopics));
+      localStorage.setItem('mt9_curriculum_data', JSON.stringify(topics));
+      if (isFirebaseLive && db) {
+        await db.collection("mt9_curriculum").doc("main").set({ topics }, { merge: true });
       }
-      const removed = classesList[idx];
-      classesList.splice(idx, 1);
-      if (selectedClassFilter === removed) selectedClassFilter = "ALL";
-      await persistCurriculumAndClasses();
-      renderClassDropdown();
-      renderTeacherClassesTab();
-      showToast(`<b>${removed}</b> анги хасагдлаа.`, "🗑️");
+      renderSidebar();
+      renderTeacherCMSTab();
+      showToast("Бүх 7 сэдвийн онол бүрэн сэргээгдэж Cloud дээр шинэчлэгдлээ!", "🔄");
     }
 
-    async function resetDefaultClasses() {
-      classesList = [...defaultClasses];
-      selectedClassFilter = "ALL";
-      await persistCurriculumAndClasses();
-      renderClassDropdown();
-      renderTeacherClassesTab();
-      showToast("Анхдагч ангиуд (9А–9Д) сэргээгдлээ.", "🔄");
+    function removeTopic9(idx) {
+      if (topics.length <= 1) return showToast("Хамгийн багадаа 1 сэдэв үлдэх ёстой!", "⚠️");
+      topics.splice(idx, 1);
+      renderTeacherCMSTab();
+      showToast("Сэдэв устгагдлаа. Хадгалах товч дарж баталгаажуулна уу.", "🗑️");
     }
 
-    // Tab: Exam Questions CMS
+    async function saveTopicsToCloud9() {
+      localStorage.setItem('mt9_curriculum_data', JSON.stringify(topics));
+      if (isFirebaseLive && db) {
+        await db.collection("mt9_curriculum").doc("main").set({ topics }, { merge: true });
+      }
+      renderSidebar();
+      showToast("Хичээлийн агуулга амжилттай хадгалагдлаа!", "✅");
+    }
+
+    // Tab 4: Exam CMS
     function renderTeacherExamCMSTab() {
       document.getElementById('teacherTabBody').innerHTML = `
         <div class="space-y-4">
-          <div class="flex flex-wrap justify-between items-center gap-2">
-            <p class="text-xs sm:text-sm text-slate-600">Нэгдсэн шалгалтын асуултуудыг шинээр нэмэх, устгах боломжтой (Нийт: <b>${examQuestions.length}</b> асуулт).</p>
-            <button onclick="resetDefaultExam()" class="px-3.5 py-1.5 rounded-xl border border-slate-300 text-xs font-semibold hover:bg-slate-50">🔄 Анхны 10 асуулт сэргээх</button>
+          <div class="flex justify-between items-center">
+            <span class="text-xs text-slate-500">Нэгдсэн шалгалтын асуултуудыг засварлах:</span>
+            <button onclick="saveExamToCloud9()" class="px-4 py-2 rounded-xl bg-blue-900 text-white text-xs font-bold">☁️ Шалгалт хадгалах</button>
           </div>
-
-          <div class="p-4 rounded-2xl bg-blue-50/70 border border-blue-200 space-y-2.5">
-            <h4 class="font-bold text-blue-900 text-sm">+ Шинэ шалгалтын асуулт нэмэх</h4>
-            <input type="text" id="newExQ" placeholder="Асуултын текст..." class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm bg-white">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              <input type="text" id="newExOpt0" placeholder="Хувилбар A" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white">
-              <input type="text" id="newExOpt1" placeholder="Хувилбар B" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white">
-              <input type="text" id="newExOpt2" placeholder="Хувилбар C" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white">
-              <input type="text" id="newExOpt3" placeholder="Хувилбар D" class="px-3 py-1.5 rounded-xl border border-slate-300 text-xs bg-white">
-            </div>
-            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-              <div class="flex items-center gap-2 text-xs font-bold">
-                <span>Зөв хариулт:</span>
-                <select id="newExAns" class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white">
-                  <option value="0">Хувилбар A</option>
-                  <option value="1">Хувилбар B</option>
-                  <option value="2">Хувилбар C</option>
-                  <option value="3">Хувилбар D</option>
-                </select>
-              </div>
-              <button onclick="addExamQuestion()" class="px-4 py-2 rounded-xl bg-blue-900 text-white text-xs font-bold">+ Асуулт нэмэх</button>
-            </div>
-          </div>
-
-          <div class="space-y-2">
-            ${examQuestions.map((item, idx) => `
-              <div class="flex items-start justify-between gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50">
-                <div class="text-xs sm:text-sm">
-                  <div class="font-bold text-slate-900">${item.q}</div>
-                  <div class="text-xs text-slate-600 mt-1">
-                    ${item.opts.map((o, oi) => `<span class="mr-3 ${oi === item.ans ? 'font-extrabold text-emerald-700 underline' : ''}">${['A','B','C','D'][oi]}. ${o}</span>`).join('')}
-                  </div>
+          <div class="space-y-3">
+            ${examQuestions.map((q, idx) => `
+              <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-2 text-xs">
+                <input type="text" value="${q.q}" onchange="examQuestions[${idx}].q=this.value" class="w-full p-2 rounded-lg border bg-white font-bold">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  ${q.opts.map((opt, oIdx) => `
+                    <div class="flex items-center gap-1.5">
+                      <input type="radio" name="exAns_${idx}" ${q.ans===oIdx?'checked':''} onchange="examQuestions[${idx}].ans=${oIdx}">
+                      <input type="text" value="${opt}" onchange="examQuestions[${idx}].opts[${oIdx}]=this.value" class="flex-1 p-1.5 rounded-lg border bg-white">
+                    </div>
+                  `).join('')}
                 </div>
-                <button onclick="deleteExamQuestion(${idx})" class="px-2.5 py-1 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 text-xs font-semibold shrink-0">Устгах</button>
               </div>
             `).join('')}
           </div>
@@ -2353,65 +2509,35 @@
       `;
     }
 
-    async function addExamQuestion() {
-      const q = document.getElementById('newExQ').value.trim();
-      const opts = [
-        document.getElementById('newExOpt0').value.trim(),
-        document.getElementById('newExOpt1').value.trim(),
-        document.getElementById('newExOpt2').value.trim(),
-        document.getElementById('newExOpt3').value.trim()
-      ];
-      const ans = parseInt(document.getElementById('newExAns').value, 10);
-      if (!q || opts.some(o => !o)) return showToast("Асуулт болон 4 хувилбарыг бүрэн бөглөнө үү!", "⚠️");
-
-      examQuestions.push({ q: `${examQuestions.length + 1}. ${q}`, opts, ans });
-      await persistCurriculumAndClasses();
-      renderTeacherExamCMSTab();
+    async function saveExamToCloud9() {
+      localStorage.setItem('mt9_exam_data', JSON.stringify(examQuestions));
+      if (isFirebaseLive && db) {
+        await db.collection("mt9_curriculum").doc("main").set({ examQuestions }, { merge: true });
+      }
       renderSidebar();
-      showToast("Шинэ шалгалтын асуулт нэмэгдлээ!", "✅");
+      showToast("Шалгалтын асуултууд хадгалагдлаа!", "✅");
     }
 
-    async function deleteExamQuestion(idx) {
-      if (examQuestions.length <= 1) return showToast("Хамгийн багадаа 1 асуулт үлдэх ёстой.", "⚠️");
-      examQuestions.splice(idx, 1);
-      await persistCurriculumAndClasses();
-      renderTeacherExamCMSTab();
-      renderSidebar();
-      showToast("Асуулт устгагдлаа.", "🗑️");
-    }
-
-    async function resetDefaultExam() {
-      examQuestions = JSON.parse(JSON.stringify(finalExam));
-      await persistCurriculumAndClasses();
-      renderTeacherExamCMSTab();
-      renderSidebar();
-      showToast("Анхны 10 асуулт сэргээгдлээ.", "🔄");
-    }
-
-    // Tab: Golden Bell Live Control (9th Grade)
+    // Tab 5: Golden Bell Control
     function renderTeacherBellTab() {
       document.getElementById('teacherTabBody').innerHTML = `
-        <div class="space-y-5">
-          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-4">
+          <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <div class="font-extrabold text-amber-900 text-base">🔔 9-р ангийн Алтан Хонх Удирдлага</div>
-              <div class="text-xs text-amber-800 mt-0.5">Төлөв: <b>${bell9Live.active ? '🟢 Идэвхтэй (Сурагчдын дэлгэц дээр харагдаж байна)' : '⚪ Зогссон'}</b></div>
+              <div class="font-extrabold text-amber-950 text-sm">🔔 Алтан Хонх Шууд Удирдлага (9-р анги)</div>
+              <div class="text-xs text-amber-800 mt-0.5">Төлөв: <b>${bell9Live.active ? '🟢 Шууд явагдаж байна' : '⚪ Хүлээгдэж буй'}</b></div>
             </div>
             <div class="flex flex-wrap gap-2">
-              <button onclick="updateBell9State(true, ${bell9Live.qIndex || 0})" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">▶️ Эхлүүлэх</button>
-              <button onclick="updateBell9State(true, ${Math.min(bell9Questions.length - 1, (bell9Live.qIndex || 0) + 1)})" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">⏭️ Дараагийн асуулт (${Math.min(bell9Questions.length, (bell9Live.qIndex || 0) + 2)}/${bell9Questions.length})</button>
-              <button onclick="updateBell9State(false, 0)" class="px-4 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">⏹️ Дуусгах</button>
+              <button onclick="updateBell9State(true, ${bell9Live.qIndex || 0})" class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">▶️ Эхлүүлэх</button>
+              <button onclick="updateBell9State(true, ${Math.min(bell9Questions.length - 1, (bell9Live.qIndex || 0) + 1)})" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold">⏭️ Дараагийн асуулт</button>
+              <button onclick="updateBell9State(false, 0)" class="px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">⏹️ Дуусгах</button>
             </div>
           </div>
-
           <div class="space-y-2">
-            <h4 class="font-bold text-sm text-slate-800">Асуултын жагсаалт (Шууд сонгож гаргах):</h4>
             ${bell9Questions.map((q, idx) => `
-              <div class="flex items-center justify-between p-3 rounded-xl border ${bell9Live.qIndex === idx && bell9Live.active ? 'border-amber-500 bg-amber-50' : 'border-slate-200 bg-white'}">
-                <div class="text-xs sm:text-sm font-medium">${q.q}</div>
-                <button onclick="updateBell9State(true, ${idx})" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold text-xs shrink-0 ml-2">
-                  Гаргах
-                </button>
+              <div class="flex items-center justify-between p-3 rounded-xl border ${bell9Live.qIndex===idx && bell9Live.active ? 'border-amber-500 bg-amber-50' : 'border-slate-200 bg-white'}">
+                <span class="text-xs sm:text-sm font-medium">${q.q}</span>
+                <button onclick="updateBell9State(true, ${idx})" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-bold text-xs shrink-0 ml-2">Гаргах</button>
               </div>
             `).join('')}
           </div>
@@ -2421,28 +2547,207 @@
 
     async function updateBell9State(active, qIndex) {
       bell9Live = { ...bell9Live, active, qIndex };
-      await persistCurriculumAndClasses();
+      if (isFirebaseLive && db) {
+        await db.collection("mt9_curriculum").doc("main").set({ bellLive: bell9Live }, { merge: true });
+      }
       renderTeacherBellTab();
-      showToast(active ? `Асуулт #${qIndex + 1} сурагчдын дэлгэц дээр гарлаа!` : "Алтан хонх тэмцээн зогслоо.", "🔔");
+      showToast(active ? `Асуулт #${qIndex + 1} шууд гарлаа!` : "Тэмцээн зогслоо.", "🔔");
     }
 
-    async function persistCurriculumAndClasses() {
-      localStorage.setItem('mt9_curriculum_data', JSON.stringify(topics));
+    // Tab 6: Classes Management (Нэмэх, Засах, Хасах)
+    function renderTeacherClassesTab() {
+      document.getElementById('teacherTabBody').innerHTML = `
+        <div class="space-y-4">
+          <div class="p-4 rounded-xl bg-blue-50 border border-blue-200 space-y-2.5">
+            <h4 class="font-bold text-blue-950 text-sm">🏫 9-р ангийн бүлгүүдийг удирдах (Нэмэх, Засах, Хасах)</h4>
+            <p class="text-xs text-blue-800">Энд хийсэн өөрчлөлт сурагчийн нэвтрэх ангийн сонголт болон Cloud дээр шууд хадгалагдана.</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <input type="text" id="newClassInp9" placeholder="Шинэ анги (жнь: 9Е эсвэл 9E)..." onkeydown="if(event.key==='Enter') addClass9()"
+                class="px-3.5 py-2 rounded-xl border border-blue-300 text-sm bg-white w-56 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <button onclick="addClass9()" class="px-4 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold">
+                + Анги нэмэх
+              </button>
+              <button onclick="resetDefaultClasses9()" class="px-3.5 py-2 rounded-xl bg-white border border-slate-300 text-slate-600 hover:bg-slate-50 text-xs font-semibold">
+                🔄 Анхны жагсаалт сэргээх
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+            ${classesList.map((c, idx) => `
+              <div class="flex items-center justify-between gap-2 p-3 rounded-xl border border-slate-200 bg-slate-50">
+                <input type="text" id="editClsInp_${idx}" value="${c}"
+                  class="w-24 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white font-extrabold text-blue-900 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <div class="flex items-center gap-1.5">
+                  <button onclick="saveEditedClass9(${idx})" title="Нэр хадгалах"
+                    class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">
+                    ✓ Засах
+                  </button>
+                  <button onclick="removeClass9(${idx})" title="Анги хасах"
+                    class="px-2.5 py-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100 text-xs font-bold">
+                    🗑️ Хасах
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    async function persistClasses9() {
       localStorage.setItem('mt9_classes_list', JSON.stringify(classesList));
-      localStorage.setItem('mt9_exam_data', JSON.stringify(examQuestions));
+      renderClassDropdown();
+      renderTeacherClassesTab();
       if (isFirebaseLive && db) {
         try {
-          await db.collection("mt9_curriculum").doc("main").set({
-            topics: topics,
-            classes: classesList,
-            examQuestions: examQuestions,
-            bellQuestions: bell9Questions,
-            bellLive: bell9Live,
-            updatedAt: new Date().toLocaleString('mn-MN')
-          }, { merge: true });
+          await db.collection("mt9_curriculum").doc("main").set({ classes: classesList }, { merge: true });
         } catch (e) {
-          console.error("Failed to sync curriculum/classes to Firebase:", e);
+          console.warn("Classes cloud save:", e);
         }
+      }
+    }
+
+    async function addClass9() {
+      const inp = document.getElementById('newClassInp9');
+      const val = (inp?.value || "").trim();
+      if (!val) return showToast("Шинэ ангийн нэрийг бичнэ үү!", "⚠️");
+      if (classesList.includes(val)) return showToast(`<b>${val}</b> анги жагсаалтад аль хэдийн байна!`, "⚠️");
+      classesList.push(val);
+      await persistClasses9();
+      showToast(`<b>${val}</b> анги амжилттай нэмэгдлээ!`, "✅");
+    }
+
+    async function saveEditedClass9(idx) {
+      const inp = document.getElementById('editClsInp_' + idx);
+      const newVal = (inp?.value || "").trim();
+      if (!newVal) return showToast("Ангийн нэр хоосон байж болохгүй!", "⚠️");
+      const oldVal = classesList[idx];
+      if (oldVal === newVal) return;
+      if (classesList.includes(newVal)) return showToast(`<b>${newVal}</b> анги давхардаж байна!`, "⚠️");
+      classesList[idx] = newVal;
+      await persistClasses9();
+      showToast(`<b>${oldVal}</b> ангийг <b>${newVal}</b> болгож заслаа!`, "✏️");
+    }
+
+    async function removeClass9(idx) {
+      if (classesList.length <= 1) return showToast("Хамгийн багадаа 1 анги үлдэх ёстой!", "⚠️");
+      const removed = classesList[idx];
+      classesList.splice(idx, 1);
+      await persistClasses9();
+      showToast(`<b>${removed}</b> анги жагсаалтаас хасагдлаа.`, "🗑️");
+    }
+
+    async function resetDefaultClasses9() {
+      classesList = [...defaultClasses];
+      await persistClasses9();
+      showToast("Анхны ангийн жагсаалт сэргээгдлээ.", "🔄");
+    }
+
+    let selectedDbCollection = 'mt9_submissions';
+    let dbViewerDocs = [];
+
+    async function renderTeacherDbViewerTab() {
+      const body = document.getElementById('teacherTabBody');
+      if (!body) return;
+
+      body.innerHTML = `
+        <div class="space-y-4">
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <h4 class="font-bold text-emerald-950 text-sm">🗄️ Firestore Өгөгдлийн Сангийн Шууд Харагдац</h4>
+              <p class="text-xs text-emerald-800 mt-0.5">Firebase Console руу оролгүйгээр хавтас (Collection) бүрийн бүтэц, баримтуудыг шууд хянах боломжтой.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="dbColSelect" onchange="selectedDbCollection=this.value; renderTeacherDbViewerTab()"
+                class="px-3 py-2 rounded-xl border border-emerald-300 bg-white text-xs sm:text-sm font-bold text-slate-800">
+                <option value="mt9_submissions" ${selectedDbCollection==='mt9_submissions'?'selected':''}>📁 mt9_submissions (Сурагчдын гүйцэтгэл)</option>
+                <option value="grade9_students" ${selectedDbCollection==='grade9_students'?'selected':''}>📁 grade9_students (9-р ангийн үндсэн бүртгэл)</option>
+                <option value="mt9_curriculum" ${selectedDbCollection==='mt9_curriculum'?'selected':''}>📁 mt9_curriculum (Хичээл & Шалгалт)</option>
+                <option value="mt9_meta" ${selectedDbCollection==='mt9_meta'?'selected':''}>📁 mt9_meta (Хандалтын статистик)</option>
+              </select>
+              <button onclick="renderTeacherDbViewerTab()" class="px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-semibold hover:bg-slate-50">🔄 Татах</button>
+            </div>
+          </div>
+          <div id="dbViewerContent" class="text-xs sm:text-sm text-slate-600">Өгөгдөл уншиж байна...</div>
+        </div>
+      `;
+
+      const out = document.getElementById('dbViewerContent');
+      if (!isFirebaseLive || !db) {
+        out.innerHTML = `<div class="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-800">Firebase холбогдоогүй байна.</div>`;
+        return;
+      }
+
+      try {
+        const snap = await db.collection(selectedDbCollection).get();
+        dbViewerDocs = snap.docs.map(d => ({ _docId: d.id, ...d.data() }));
+
+        if (dbViewerDocs.length === 0) {
+          out.innerHTML = `<div class="p-6 text-center rounded-xl border border-slate-200 text-slate-400">Энэ хавтас (<b>${selectedDbCollection}</b>) одоогоор хоосон байна.</div>`;
+          return;
+        }
+
+        const isReadOnlyCol = selectedDbCollection === 'grade9_students';
+        out.innerHTML = `
+          <div class="flex items-center justify-between mb-2 text-xs text-slate-500">
+            <span>Нийт баримт (Document): <b class="text-slate-800">${dbViewerDocs.length}</b></span>
+            <span>${isReadOnlyCol ? '🔒 Зөвхөн унших горим (Үндсэн сан хамгаалагдсан)' : '✅ 1 сурагч = 1 цэвэрхэн баримт'}</span>
+          </div>
+          <div class="space-y-2.5 max-h-[520px] overflow-y-auto pr-1">
+            ${dbViewerDocs.map((docObj, idx) => {
+              const docId = docObj._docId;
+              const cleanCopy = { ...docObj };
+              delete cleanCopy._docId;
+              return `
+                <div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 space-y-2">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="font-mono text-xs font-extrabold text-blue-900 bg-blue-100/70 px-2.5 py-1 rounded-lg">
+                      📄 ${docId}
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <button onclick="toggleRawJson(${idx})" class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-[11px] font-semibold hover:bg-slate-100">
+                        { } Бүтэц харах
+                      </button>
+                      ${!isReadOnlyCol ? `
+                        <button onclick="deleteDbDoc('${selectedDbCollection}', '${docId.replace(/'/g, "\\'")}')" class="px-2.5 py-1 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 text-[11px] font-semibold hover:bg-rose-100">
+                          🗑️ Устгах
+                        </button>
+                      ` : ''}
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs text-slate-700">
+                    ${Object.entries(cleanCopy).slice(0, 8).map(([k, v]) => `
+                      <div class="bg-white px-2.5 py-1.5 rounded-lg border border-slate-200/80 truncate" title="${k}: ${typeof v === 'object' ? JSON.stringify(v) : v}">
+                        <span class="text-slate-400 font-mono">${k}:</span>
+                        <span class="font-semibold text-slate-800">${typeof v === 'object' ? '{...}' : String(v)}</span>
+                      </div>
+                    `).join('')}
+                  </div>
+                  <pre id="rawJson_${idx}" class="hidden p-3 rounded-xl bg-slate-900 text-emerald-300 text-[11px] font-mono overflow-x-auto">${JSON.stringify(cleanCopy, null, 2)}</pre>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } catch (err) {
+        out.innerHTML = `<div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-700">Алдаа: ${err.message}</div>`;
+      }
+    }
+
+    function toggleRawJson(idx) {
+      const el = document.getElementById('rawJson_' + idx);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    async function deleteDbDoc(colName, docId) {
+      if (!db || colName === 'grade9_students') return;
+      try {
+        await db.collection(colName).doc(docId).delete();
+        showToast(`<b>${docId}</b> баримт устгагдлаа.`, "🗑️");
+        renderTeacherDbViewerTab();
+      } catch (e) {
+        showToast("Устгахад алдаа гарлаа: " + e.message, "❌");
       }
     }
 
@@ -2465,16 +2770,25 @@
           </div>
 
           <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <h4 class="font-bold text-slate-900 text-base">2. Таны 9-р ангийн албан ёсны сайт (GitHub Pages)</h4>
+            <h4 class="font-bold text-slate-900 text-base">2. Сурах бичиг татах холбоос тохируулах (PDF / Google Drive)</h4>
+            <p class="text-xs text-slate-600">Сурагчид зүүн цэсний <b>«📚 Сурах бичиг татах (PDF)»</b> товчийг дарахад нээгдэх холбоосыг энд өөрчилж болно:</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <input type="url" id="bookUrlInp9" value="${textbookUrl}" placeholder="https://drive.google.com/..." class="flex-1 min-w-[220px] px-3 py-2 rounded-xl border border-slate-300 bg-white text-xs">
+              <button onclick="saveTextbookUrl9()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold">💾 Холбоос хадгалах</button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <h4 class="font-bold text-slate-900 text-base">3. Таны 9-р ангийн албан ёсны сайт (GitHub Pages)</h4>
             <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-white border border-slate-200">
-              <a href="https://narankhuubdl.github.io/ict9/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs sm:text-sm font-bold text-blue-700 hover:underline">
-                https://narankhuubdl.github.io/ict9/
+              <a href="https://narankhuubdl.github.io/mt9/" target="_blank" rel="noopener noreferrer" class="font-mono text-xs sm:text-sm font-bold text-blue-700 hover:underline">
+                https://narankhuubdl.github.io/mt9/
               </a>
               <button onclick="copySiteLink()" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold">🔗 Линк хуулах</button>
             </div>
             <ul class="list-disc pl-5 space-y-1.5 pt-1">
-              <li><b>GitHub шинэчлэх:</b> <code>github.com/narankhuubdl/ict9</code> руу орж <code>index.html</code> файлаа энэ кодоор шинэчлэн хадгалахад дээрх линк дээр шууд ажиллана.</li>
-              <li><b>Google Sites:</b> Хэрэв Google Sites дээр оруулах бол <b>Insert → Embed</b> дээр <code>https://narankhuubdl.github.io/ict9/</code> хаягийг хуулж тавина.</li>
+              <li><b>GitHub шинэчлэх:</b> <code>github.com/narankhuubdl/mt9</code> руу орж <code>index.html</code> файлаа энэ кодоор шинэчлэн хадгалахад дээрх линк дээр шууд ажиллана.</li>
+              <li><b>Google Sites:</b> Хэрэв Google Sites дээр оруулах бол <b>Insert → Embed</b> дээр <code>https://narankhuubdl.github.io/mt9/</code> хаягийг хуулж тавина.</li>
             </ul>
           </div>
         </div>
@@ -2498,12 +2812,24 @@
       showToast("Firebase тохиргоо хадгалагдаж, холболт идэвхэжлээ!", "🟢");
     }
 
+    async function saveTextbookUrl9() {
+      const url = (document.getElementById('bookUrlInp9')?.value || "").trim();
+      if (!url) return showToast("Сурах бичгийн холбоос оруулна уу!", "⚠️");
+      textbookUrl = url;
+      localStorage.setItem('mt9_textbook_url', url);
+      if (isFirebaseLive && db) {
+        await db.collection("mt9_curriculum").doc("main").set({ textbookUrl: url }, { merge: true });
+      }
+      showToast("Сурах бичиг татах холбоос амжилттай хадгалагдлаа!", "📚");
+    }
+
     // =========================================================================
     // 10. BOOT APPLICATION
     // =========================================================================
     renderClassDropdown();
-    document.getElementById('stName').value = state.name;
+    document.getElementById('stName').value = state.name || "";
     document.getElementById('stPin').value = state.pin || "";
+    updateLoggedStudentUI9();
     updateProgressUI();
     loadTopic(0);
     trackVisit();
