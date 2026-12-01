@@ -742,67 +742,92 @@
       state.name = "";
       state.pin = "";
       state.isLoggedIn = false;
+      state.completed = {};
+      state.bloom1 = {};
+      state.bloom2 = {};
+      state.bloom3 = {};
+      state.fileLinks = {};
+      state.topicQuizScores = {};
+      state.examScore = null;
+      state.bellScore = 0;
+      state.bellAnswered = {};
       lastRestoredKey = "";
-      document.getElementById('stName').value = "";
-      document.getElementById('stPin').value = "";
+
+      const nameEl = document.getElementById('stName');
+      const pinEl = document.getElementById('stPin');
+      if (nameEl) nameEl.value = "";
+      if (pinEl) pinEl.value = "";
+
       updateLoggedStudentUI9();
       saveState();
       checkStudentTeacherFeedback();
+      if (currentView === 'topic') loadTopic(currentTopicIdx);
+      else if (currentView === 'exam') loadExam();
+      else if (currentView === 'bell') loadGoldenBell9();
       showToast("Сурагчийн бүртгэлээс гарлаа.", "👋");
     }
 
+    function normalizeName9(n) {
+      return String(n || "").trim().toLowerCase().replace(/\s+/g, " ");
+    }
+
     function loginStudent9() {
-      const name = (document.getElementById('stName').value || "").trim();
+      const typedName = (document.getElementById('stName').value || "").trim();
       const pin = (document.getElementById('stPin').value || "").trim();
       const selectedCls = document.getElementById('stClass').value;
 
-      if (!pin && !name) {
-        showToast("Өөрийн <b>Овог, нэр</b> болон <b>Нууц код (PIN)</b>-ийг оруулна уу!", "🔑");
-        document.getElementById('stName').focus();
-        return;
-      }
-
-      if (grade9Directory.length > 0 && pin) {
-        let matches = grade9Directory.filter(u => String(u.password || u.pin || "").trim() === pin);
-        if (matches.length > 1 && selectedCls) {
-          const byCls = matches.filter(u => normalizeClass9(u.className) === normalizeClass9(selectedCls));
-          if (byCls.length > 0) matches = byCls;
-        }
-        const found = matches[0];
-        if (found) {
-          const fClass = found.className || selectedCls;
-          const fName = found.name || found.studentName || name;
-          if (fClass) {
-            if (!classesList.includes(fClass)) {
-              classesList.push(fClass);
-              renderClassDropdown();
-            }
-            document.getElementById('stClass').value = fClass;
-            state.className = fClass;
-          }
-          if (fName) {
-            document.getElementById('stName').value = fName;
-            state.name = fName;
-          }
-        } else if (!name) {
-          showToast("Оруулсан нууц код бүртгэлд олдсонгүй. Нэр болон кодоо шалгана уу!", "❌");
-          return;
-        }
-      }
-
-      if (!(document.getElementById('stName').value || "").trim()) {
-        showToast("Сурагчийн <b>овог, нэрээ</b> бичнэ үү!", "⚠️");
-        document.getElementById('stName').focus();
-        return;
-      }
       if (!pin) {
-        showToast("Багшаас өгсөн <b>Нууц код (PIN)</b>-оо оруулна уу!", "🔑");
+        state.isLoggedIn = false;
+        updateLoggedStudentUI9();
+        showToast("Бүртгэлтэй <b>Нууц код (PIN)</b>-оо оруулна уу!", "🔑");
         document.getElementById('stPin').focus();
         return;
       }
 
-      state.name = document.getElementById('stName').value.trim();
-      state.className = document.getElementById('stClass').value;
+      if (!grade9Directory || grade9Directory.length === 0) {
+        state.isLoggedIn = false;
+        updateLoggedStudentUI9();
+        showToast("Сурагчийн бүртгэлийн сан (<code>" + activeStudentCollectionName + "</code>) хараахан ачаалаагүй эсвэл хоосон байна. Интернэт болон Firebase холболтоо шалгана уу!", "❌");
+        return;
+      }
+
+      let matches = grade9Directory.filter(u => String(u.password || u.pin || "").trim() === pin);
+      if (matches.length === 0) {
+        state.isLoggedIn = false;
+        updateLoggedStudentUI9();
+        showToast("Нууц код (PIN) буруу эсвэл бүртгэлд олдсонгүй! Зөвхөн бүртгэлтэй сурагч нэвтэрнэ.", "❌");
+        return;
+      }
+
+      if (matches.length > 1 && selectedCls) {
+        const byCls = matches.filter(u => normalizeClass9(u.className) === normalizeClass9(selectedCls));
+        if (byCls.length > 0) matches = byCls;
+      }
+
+      const found = matches[0];
+      const fClass = (found.className || selectedCls || "").trim();
+      const fName = (found.name || found.studentName || "").trim();
+
+      if (typedName && fName && normalizeName9(typedName) !== normalizeName9(fName)) {
+        state.isLoggedIn = false;
+        updateLoggedStudentUI9();
+        showToast(`Энэ PIN код <b>${fName} (${fClass})</b> сурагчийнх байна. Нэрээ зөв оруулна уу эсвэл нэрний нүдийг хоосон орхиод PIN-ээр нэвтэрнэ үү!`, "⚠️");
+        return;
+      }
+
+      if (fClass) {
+        if (!classesList.includes(fClass)) {
+          classesList.push(fClass);
+          renderClassDropdown();
+        }
+        document.getElementById('stClass').value = fClass;
+        state.className = fClass;
+      }
+      if (fName) {
+        document.getElementById('stName').value = fName;
+        state.name = fName;
+      }
+
       state.pin = pin;
       state.isLoggedIn = true;
       updateLoggedStudentUI9();
@@ -862,10 +887,18 @@
     }
 
     function onPinLookup9() {
-      saveProfile();
-      const pin = (state.pin || "").trim();
-      const typedClass = (state.className || "").trim();
-      if (pin.length < 3) return;
+      const pin = (document.getElementById('stPin').value || "").trim();
+      const typedClass = (document.getElementById('stClass').value || "").trim();
+      state.pin = pin;
+
+      if (!grade9Directory || grade9Directory.length === 0 || pin.length < 3) {
+        if (state.isLoggedIn) {
+          state.isLoggedIn = false;
+          updateLoggedStudentUI9();
+          saveState();
+        }
+        return;
+      }
 
       let matches = grade9Directory.filter(u => String(u.password || u.pin || "").trim() === pin);
       if (matches.length > 1 && typedClass) {
@@ -875,8 +908,8 @@
 
       const found = matches[0];
       if (found) {
-        const fClass = found.className || "";
-        const fName = found.name || found.studentName || "";
+        const fClass = (found.className || "").trim();
+        const fName = (found.name || found.studentName || "").trim();
         if (fClass) {
           if (!classesList.includes(fClass)) {
             classesList.push(fClass);
@@ -895,6 +928,10 @@
         restoreStudentCloudProgress();
         checkStudentTeacherFeedback();
         showToast(`Тавтай морил, <b>${fName} (${fClass})</b>! Таны өмнөх ахиц болон даалгавар сэргээгдлээ.`, "🔑");
+      } else if (state.isLoggedIn) {
+        state.isLoggedIn = false;
+        updateLoggedStudentUI9();
+        saveState();
       }
     }
 
@@ -955,7 +992,7 @@
           });
           renderClassDropdown();
         }
-        if (state.pin && !state.name) {
+        if (state.pin) {
           onPinLookup9();
         }
         if (currentView === 'teacher') {
@@ -1891,30 +1928,31 @@
     // 8. STUDENT SUBMISSION (FIREBASE + LOCAL DEMO) & CLASSROOM/PDF EXPORT
     // =========================================================================
     function getValidatedStudent() {
-      const name = document.getElementById('stName').value.trim();
-      const pin = document.getElementById('stPin').value.trim();
-      if (!name) {
-        showToast("Дээд хэсэгт өөрийн <b>овог, нэрийг</b> бичиж нэвтэрнэ үү!", "⚠️");
-        document.getElementById('stName').focus();
-        return null;
-      }
-      if (!pin) {
-        showToast("Дээд хэсэгт өөрийн <b>Нууц код (PIN)</b>-ийг оруулж <b>«🔑 Нэвтрэх»</b> дарна уу!", "🔑");
+      const name = (document.getElementById('stName').value || "").trim();
+      const pin = (document.getElementById('stPin').value || "").trim();
+      const cls = document.getElementById('stClass').value;
+
+      if (!state.isLoggedIn || !name || !pin) {
+        showToast("Эхлээд бүртгэлтэй <b>Нэр</b> болон <b>Нууц код (PIN)</b>-оо оруулж <b>«🔑 Нэвтрэх»</b> дарна уу!", "🔒");
         document.getElementById('stPin').focus();
         return null;
       }
-      if (!state.isLoggedIn) {
-        state.isLoggedIn = true;
-        state.name = name;
-        state.pin = pin;
-        updateLoggedStudentUI9();
-        saveState();
+
+      if (grade9Directory && grade9Directory.length > 0) {
+        const valid = grade9Directory.some(u =>
+          String(u.password || u.pin || "").trim() === pin &&
+          normalizeName9(u.name || u.studentName || "") === normalizeName9(name)
+        );
+        if (!valid) {
+          state.isLoggedIn = false;
+          updateLoggedStudentUI9();
+          saveState();
+          showToast("Нэвтрэлтийн мэдээлэл бүртгэлтэй таарахгүй байна. Дахин нэвтэрнэ үү!", "❌");
+          return null;
+        }
       }
-      return {
-        name: name,
-        cls: document.getElementById('stClass').value,
-        pin: pin
-      };
+
+      return { name, cls, pin };
     }
 
     async function submitToTeacher(silent = false) {
